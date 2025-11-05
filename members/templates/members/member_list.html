@@ -1,0 +1,111 @@
+<!-- members/templates/members/member_list.html -->
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Mis Miembros</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        margin: 2rem;
+        color: #333;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 1rem;
+      }
+      th,
+      td {
+        border: 1px solid #ddd;
+        padding: 12px;
+        text-align: left;
+      }
+      th {
+        background-color: #f2f2f2;
+      }
+      tr:nth-child(even) {
+        background-color: #f9f9f9;
+      }
+      nav {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-bottom: 1rem;
+        border-bottom: 1px solid #ccc;
+      }
+      h1 {
+        margin: 0;
+      }
+      nav a {
+        color: #dc3545;
+        text-decoration: none;
+      }
+      .action-links a {
+        margin-right: 10px;
+        text-decoration: none;
+      }
+      .action-links a.delete {
+        color: #dc3545;
+      }
+      .add-button {
+        background-color: #28a745;
+        color: white;
+        padding: 10px 15px;
+        text-decoration: none;
+        border-radius: 5px;
+      }
+    </style>
+  </head>
+  <body>
+    <nav>
+      <h1>Miembros de {{ user.profile.gym.name }}</h1>
+      <div>
+        <span>Bienvenido, {{ user.get_full_name|default:user.username }}</span>
+        |
+        <a href="{% url 'logout' %}">Cerrar Sesión</a>
+      </div>
+    </nav>
+
+    <!-- BOTÓN PARA AÑADIR -->
+    <div style="margin: 1.5rem 0">
+      <a href="{% url 'member-add' %}" class="add-button">+ Añadir Miembro</a>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre</th>
+          <th>Apellido</th>
+          <th>Teléfono</th>
+          <th>Correo</th>
+          <th>Acciones</th>
+          <!-- ¡NUEVA COLUMNA! -->
+        </tr>
+      </thead>
+      <tbody>
+        {% for member in members %}
+        <tr>
+          <td>{{ member.name }}</td>
+          <td>{{ member.lastname|default:"" }}</td>
+          <td>{{ member.phone|default:"N/A" }}</td>
+          <td>{{ member.email|default:"N/A" }}</td>
+          <td class="action-links">
+            <!-- ENLACES PARA EDITAR Y ELIMINAR -->
+            <a href="{% url 'member-update' member.pk %}">Editar</a>
+            <a href="{% url 'member-delete' member.pk %}" class="delete"
+              >Eliminar</a
+            >
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="5" style="text-align: center">
+            Aún no tienes miembros registrados.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </body>
+</html>

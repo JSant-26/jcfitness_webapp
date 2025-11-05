@@ -1,0 +1,28 @@
+<!-- members/templates/members/member_confirm_delete.html -->
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <title>Confirmar Eliminación</title>
+    <style>
+      body {
+        font-family: sans-serif;
+        padding: 2rem;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Eliminar Miembro</h1>
+    <form method="post">
+      {% csrf_token %}
+      <p>
+        ¿Estás seguro de que quieres eliminar a
+        <strong>{{ object.name }} {{ object.lastname }}</strong>?
+      </p>
+      <button type="submit" style="background-color: #dc3545">
+        Sí, eliminar
+      </button>
+      <a href="{% url 'member-list' %}">Cancelar</a>
+    </form>
+  </body>
+</html>
