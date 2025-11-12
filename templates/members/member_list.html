@@ -1,0 +1,64 @@
+<!-- templates/members/member_list.html -->
+{% extends "layouts/base.html" %} {% block title %} Mis Miembros - JCFitness
+{%endblock %} {% block content %}
+<h1>Lista de Miembros</h1>
+
+<div
+  style="
+    margin: 1.5rem 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  "
+>
+  <!-- Formulario de Búsqueda -->
+  <form method="GET" action="{% url 'member-list' %}">
+    <input
+      type="text"
+      name="q"
+      placeholder="Buscar por nombre o apellido..."
+      value="{{ search_query }}"
+    />
+    <button type="submit" class="button-primary">Buscar</button>
+  </form>
+
+  <!-- Botón para Añadir -->
+  <a href="{% url 'member-add' %}" class="button button-add"
+    >+ Añadir Miembro</a
+  >
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Nombre</th>
+      <th>Apellido</th>
+      <th>Teléfono</th>
+      <th>Correo</th>
+      <th>Acciones</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for member in members %}
+    <tr>
+      <td>{{ member.name }}</td>
+      <td>{{ member.lastname|default:"" }}</td>
+      <td>{{ member.phone|default:"N/A" }}</td>
+      <td>{{ member.email|default:"N/A" }}</td>
+      <td class="action-links">
+        <a href="{% url 'member-update' member.pk %}" class="edit">Editar</a>
+        <a href="{% url 'member-delete' member.pk %}" class="delete"
+          >Eliminar</a
+        >
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="5" style="text-align: center">
+        No se encontraron miembros.
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

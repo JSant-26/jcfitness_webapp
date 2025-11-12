@@ -1,0 +1,80 @@
+<!-- templates/members/attendance.html -->
+{% extends "layouts/base.html" %} {% block title %}Control de Asistencia -
+JCFitness{% endblock %} {% block content %}
+<h1>Registro de Asistencias</h1>
+
+<!-- Barra de búsqueda -->
+<div style="margin: 1.5rem 0">
+  <form method="GET" action="{% url 'attendance' %}">
+    <input
+      type="text"
+      name="q"
+      placeholder="Buscar miembro..."
+      value="{{ search_query }}"
+    />
+    <button type="submit" class="button-primary">Buscar</button>
+  </form>
+</div>
+
+<!-- Tabla de todos los miembros -->
+<table>
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Nombre</th>
+      <th>Apellido</th>
+      <th>Estado</th>
+      <th>Acción</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in members_with_status %}
+    <tr>
+      <td>{{ item.member.id }}</td>
+      <td>{{ item.member.name }}</td>
+      <td>{{ item.member.lastname|default:"" }}</td>
+      <td>
+        {% if item.is_checked_in %}
+        <span style="color: green; font-weight: bold">Dentro</span>
+        {% else %}
+        <span style="color: gray">Fuera</span>
+        {% endif %}
+      </td>
+      <td>
+        {% if item.is_checked_in %}
+        <!-- Botón para REGISTRAR SALIDA -->
+        <form method="POST" style="margin: 0">
+          {% csrf_token %}
+          <input
+            type="hidden"
+            name="check_out_attendance_id"
+            value="{{ item.attendance_id }}"
+          />
+          <button type="submit" style="background-color: #ffc107; color: black">
+            Registrar Salida
+          </button>
+        </form>
+        {% else %}
+        <!-- Botón para REGISTRAR ENTRADA -->
+        <form method="POST" style="margin: 0">
+          {% csrf_token %}
+          <input
+            type="hidden"
+            name="check_in_member_id"
+            value="{{ item.member.id }}"
+          />
+          <button type="submit" class="button-add">Registrar Entrada</button>
+        </form>
+        {% endif %}
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="5" style="text-align: center">
+        No hay miembros registrados en este gimnasio.
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

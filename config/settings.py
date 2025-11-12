@@ -47,7 +47,7 @@ ROOT_URLCONF = 'config.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [os.path.join(BASE_DIR, 'templates')],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -120,5 +120,11 @@ STATIC_URL = 'static/'
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 # URLs de redirección para el login y logout
-LOGIN_REDIRECT_URL = '/members/'
+LOGIN_URL = '/accounts/login/' # Opcional pero buena práctica
+LOGIN_REDIRECT_URL = '/members/dashboard/'
 LOGOUT_REDIRECT_URL = '/accounts/login/'
+
+
+# config/settings.py (al final)
+
+STATICFILES_DIRS = [os.path.join(BASE_DIR, 'static')]
