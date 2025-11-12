@@ -1,0 +1,68 @@
+<!-- templates/members/attendance_history.html -->
+{% extends "layouts/base.html" %} {% block title %} Historial de Asistencias -
+JCFitness {% endblock %} {% block content %}
+<h1>Control de Asistencia</h1>
+
+<div class="sub-nav">
+  <a href="{% url 'attendance' %}">Registro en Vivo</a>
+  <a href="{% url 'attendance-history' %}" class="active">Historial por Día</a>
+</div>
+
+<div style="margin: 1.5rem 0">
+  <form method="GET" action="{% url 'attendance-history' %}">
+    <label for="date-selector">Seleccionar fecha:</label>
+    <input
+      type="date"
+      id="date-selector"
+      name="date"
+      value="{{ selected_date|date:'Y-m-d' }}"
+    />
+    <button type="submit" class="button-primary">Ver Día</button>
+  </form>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Miembro</th>
+      <th>Hora de Entrada</th>
+      <th>Hora de Salida</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for attendance in attendances %}
+    <tr>
+      <td>
+        {{ attendance.member.name }} {{ attendance.member.lastname|default:"" }}
+      </td>
+      <td>{{ attendance.check_in_time|date:"H:i:s" }}</td>
+      <td>{{ attendance.check_out_time|date:"H:i:s"|default:"--" }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="3" style="text-align: center">
+        No se encontraron registros de asistencia para este día.
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<style>
+  .sub-nav {
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+  .sub-nav a {
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #555;
+    font-weight: bold;
+  }
+  .sub-nav a.active {
+    border-bottom: 2px solid var(--primary-color);
+    color: var(--primary-color);
+  }
+</style>
+{% endblock %}

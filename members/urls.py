@@ -1,18 +1,18 @@
 # members/urls.py
 
 from django.urls import path
-from . import views # Importamos todas las vistas del archivo views.py
+from . import views
 
 urlpatterns = [
-    # Rutas existentes
+    path('dashboard/', views.dashboard_view, name='dashboard'),
+    
+    # Rutas de Miembros
     path('', views.member_list_view, name='member-list'),
     path('add/', views.member_add_view, name='member-add'),
     path('<int:pk>/update/', views.MemberUpdateView.as_view(), name='member-update'),
     path('<int:pk>/delete/', views.MemberDeleteView.as_view(), name='member-delete'),
     
-    # --- RUTA QUE FALTABA ---
-    path('dashboard/', views.dashboard_view, name='dashboard'),
-    
-    # Ruta existente de asistencias
+    # Rutas de Asistencia
     path('attendance/', views.attendance_view, name='attendance'),
+    path('attendance/history/', views.attendance_history_view, name='attendance-history'),
 ]
