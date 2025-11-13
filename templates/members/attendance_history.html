@@ -1,6 +1,7 @@
 <!-- templates/members/attendance_history.html -->
 {% extends "layouts/base.html" %} {% block title %} Historial de Asistencias -
 JCFitness {% endblock %} {% block content %}
+
 <h1>Control de Asistencia</h1>
 
 <div class="sub-nav">
@@ -27,6 +28,7 @@ JCFitness {% endblock %} {% block content %}
       <th>Miembro</th>
       <th>Hora de Entrada</th>
       <th>Hora de Salida</th>
+      <th>Tipo de Salida</th>
     </tr>
   </thead>
   <tbody>
@@ -36,11 +38,18 @@ JCFitness {% endblock %} {% block content %}
         {{ attendance.member.name }} {{ attendance.member.lastname|default:"" }}
       </td>
       <td>{{ attendance.check_in_time|date:"H:i:s" }}</td>
-      <td>{{ attendance.check_out_time|date:"H:i:s"|default:"--" }}</td>
+      <td>{{ attendance.check_out_time|date:"H:i:s" }}</td>
+      <td>
+        {% if attendance.is_manual_checkout %}
+        <span style="color: blue">Manual</span>
+        {% else %}
+        <span style="color: gray; font-style: italic">Automática</span>
+        {% endif %}
+      </td>
     </tr>
     {% empty %}
     <tr>
-      <td colspan="3" style="text-align: center">
+      <td colspan="4" style="text-align: center">
         No se encontraron registros de asistencia para este día.
       </td>
     </tr>

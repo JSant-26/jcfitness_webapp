@@ -1,0 +1,89 @@
+<!-- templates/members/memberships.html -->
+{% extends "layouts/base.html" %} {% block title %} Membresías - JCFitness
+{%endblock %} {% block content %}
+<h1>Membresías</h1>
+
+<div class="sub-nav">
+  <a href="#activas" class="active">Activas</a>
+  <a href="#vencidas">Vencidas</a>
+</div>
+
+<h2 id="activas">Membresías Activas ({{ active_memberships|length }})</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Miembro</th>
+      <th>Último Plan</th>
+      <th>Fecha Últ. Pago</th>
+      <th>Vencimiento</th>
+      <th>Días Restantes</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in active_memberships %}
+    <tr>
+      <td>{{ item.member.name }} {{ item.member.lastname|default:"" }}</td>
+      <td>{{ item.last_payment_type }}</td>
+      <td>{{ item.last_payment_date|date:"d M, Y" }}</td>
+      <td>{{ item.expiration_date|date:"d M, Y" }}</td>
+
+      <!-- ¡AQUÍ ESTÁ EL CAMBIO! Asignamos una clase en lugar de un estilo -->
+      <td
+        class="days-left {% if item.days_left <= 3 %} status-expired {% elif item.days_left <= 7 %} status-expiring {% else %} status-active {% endif %}"
+      >
+        {{ item.days_left }}
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="5" style="text-align: center">No hay membresías activas.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2 id="vencidas" style="margin-top: 3rem">
+  Membresías Vencidas ({{ expired_memberships|length }})
+</h2>
+<!-- ... (la tabla de membresías vencidas no cambia) ... -->
+<table>
+  <thead>
+    <tr>
+      <th>Miembro</th>
+      <th>Último Plan</th>
+      <th>Fecha Últ. Pago</th>
+      <th>Venció el</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in expired_memberships %}
+    <tr>
+      <td>{{ item.member.name }} {{ item.member.lastname|default:"" }}</td>
+      <td>{{ item.last_payment_type }}</td>
+      <td>{{ item.last_payment_date|date:"d M, Y" }}</td>
+      <td>{{ item.expiration_date|date:"d M, Y" }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="4" style="text-align: center">
+        No hay membresías vencidas.
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<style>
+  .sub-nav {
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+  .sub-nav a {
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #555;
+    font-weight: bold;
+  }
+</style>
+{% endblock %}

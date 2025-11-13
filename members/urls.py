@@ -15,4 +15,7 @@ urlpatterns = [
     # Rutas de Asistencia
     path('attendance/', views.attendance_view, name='attendance'),
     path('attendance/history/', views.attendance_history_view, name='attendance-history'),
+    # ¡NUEVAS RUTAS!
+    path('payments/', views.payment_view, name='payments'),
+    path('memberships/', views.membership_view, name='memberships'),
 ]

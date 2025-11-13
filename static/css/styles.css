@@ -8,6 +8,7 @@
   --text-color: #333;
   --white: #fff;
   --danger-color: #dc3545;
+  --warning-color: #ffc107;
   --success-color: #28a745;
 }
 
@@ -59,16 +60,15 @@ body {
   transition: background-color 0.2s ease-in-out;
 }
 
-/* Estilo para el enlace activo en la barra lateral */
+.nav-link:hover {
+  background-color: var(--sidebar-hover);
+}
+
 .nav-link.active {
   background: linear-gradient(90deg, #2a9dff, #007bff);
   color: var(--white);
   font-weight: bold;
   border-left: 5px solid #0056b3;
-}
-
-.nav-link:hover {
-  background-color: var(--sidebar-hover);
 }
 
 .nav-link.disabled {
@@ -123,6 +123,21 @@ tr:nth-child(even) {
   background-color: var(--main-bg);
 }
 
+/* --- ¡NUEVOS ESTILOS PARA EL ESTADO DE MEMBRESÍA! --- */
+.days-left {
+  font-weight: bold;
+}
+.status-expired {
+  color: var(--danger-color);
+}
+.status-expiring {
+  color: var(--warning-color);
+}
+.status-active {
+  color: var(--success-color);
+}
+/* ---------------------------------------------------- */
+
 /* Formularios */
 form {
   max-width: 600px;
@@ -162,7 +177,7 @@ button[type="submit"],
   font-weight: bold;
 }
 .action-links .edit {
-  color: #ffc107;
+  color: var(--warning-color);
 }
 .action-links .delete {
   color: var(--danger-color);

@@ -33,8 +33,17 @@
             class="nav-link {% if request.resolver_match.url_name == 'attendance' %}active{% endif %}"
             >Asistencias</a
           >
-          <a href="#" class="nav-link disabled">Pagos</a>
-          <a href="#" class="nav-link disabled">Membresías</a>
+          <!-- ¡ENLACES HABILITADOS! -->
+          <a
+            href="{% url 'payments' %}"
+            class="nav-link {% if request.resolver_match.url_name == 'payments' %}active{% endif %}"
+            >Pagos</a
+          >
+          <a
+            href="{% url 'memberships' %}"
+            class="nav-link {% if request.resolver_match.url_name == 'memberships' %}active{% endif %}"
+            >Membresías</a
+          >
           <a href="#" class="nav-link disabled">Ganancias</a>
         </nav>
         <div class="sidebar-footer">
