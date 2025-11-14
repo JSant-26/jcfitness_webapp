@@ -1,14 +1,18 @@
 <!-- templates/members/memberships.html -->
-{% extends "layouts/base.html" %} {% block title %} Membresías - JCFitness
-{%endblock %} {% block content %}
-<h1>Membresías</h1>
+{% extends "layouts/base.html" %} {% block title %} Membresías y Pagos -
+JCFitness {% endblock %} {% block content %}
+<h1>Membresías y Pagos</h1>
 
 <div class="sub-nav">
-  <a href="#activas" class="active">Activas</a>
+  <a href="#activas">Activas</a>
   <a href="#vencidas">Vencidas</a>
+  <a href="#historial">Historial Reciente</a>
 </div>
 
-<h2 id="activas">Membresías Activas ({{ active_memberships|length }})</h2>
+<!-- SECCIÓN DE MEMBRESÍAS ACTIVAS -->
+<h2 id="activas" style="padding-top: 1rem">
+  Membresías Activas ({{ active_memberships|length }})
+</h2>
 <table>
   <thead>
     <tr>
@@ -26,8 +30,6 @@
       <td>{{ item.last_payment_type }}</td>
       <td>{{ item.last_payment_date|date:"d M, Y" }}</td>
       <td>{{ item.expiration_date|date:"d M, Y" }}</td>
-
-      <!-- ¡AQUÍ ESTÁ EL CAMBIO! Asignamos una clase en lugar de un estilo -->
       <td
         class="days-left {% if item.days_left <= 3 %} status-expired {% elif item.days_left <= 7 %} status-expiring {% else %} status-active {% endif %}"
       >
@@ -42,10 +44,11 @@
   </tbody>
 </table>
 
-<h2 id="vencidas" style="margin-top: 3rem">
+<!-- SECCIÓN DE MEMBRESÍAS VENCIDAS -->
+<h2 id="vencidas" style="margin-top: 3rem; padding-top: 1rem">
   Membresías Vencidas ({{ expired_memberships|length }})
 </h2>
-<!-- ... (la tabla de membresías vencidas no cambia) ... -->
+
 <table>
   <thead>
     <tr>
@@ -73,6 +76,39 @@
   </tbody>
 </table>
 
+<!-- ¡NUEVA SECCIÓN! HISTORIAL DE PAGOS RECIENTES -->
+<h2 id="historial" style="margin-top: 3rem; padding-top: 1rem">
+  Historial Reciente de Pagos (Últimos 20)
+</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Fecha y Hora</th>
+      <th>Miembro</th>
+      <th>Tipo de Pago</th>
+      <th>Monto Pagado</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for payment in recent_payments %}
+    <tr>
+      <td>{{ payment.payment_date|date:"d M, Y - H:i" }}</td>
+      <td>
+        {{ payment.member.name }} {{ payment.member.lastname|default:"" }}
+      </td>
+      <td>{{ payment.payment_type.name }}</td>
+      <td>${{ payment.amount|floatformat:0 }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="4" style="text-align: center">
+        No se han registrado pagos recientemente.
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
 <style>
   .sub-nav {
     border-bottom: 2px solid #ccc;
@@ -85,5 +121,8 @@
     color: #555;
     font-weight: bold;
   }
+  h2 {
+    scroll-margin-top: 20px;
+  } /* Evita que el título quede oculto bajo la barra de navegación al saltar */
 </style>
 {% endblock %}

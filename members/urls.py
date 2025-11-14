@@ -15,7 +15,12 @@ urlpatterns = [
     # Rutas de Asistencia
     path('attendance/', views.attendance_view, name='attendance'),
     path('attendance/history/', views.attendance_history_view, name='attendance-history'),
-    # ¡NUEVAS RUTAS!
+    
+    # Ruta de Pagos
     path('payments/', views.payment_view, name='payments'),
-    path('memberships/', views.membership_view, name='memberships'),
+    
+    # --- ¡RUTAS DE MEMBRESÍAS CORREGIDAS! ---
+    path('memberships/', views.membership_active_view, name='memberships-active'), 
+    path('memberships/expired/', views.membership_expired_view, name='memberships-expired'),
+    path('memberships/history/', views.payment_history_view, name='memberships-history'),
 ]
