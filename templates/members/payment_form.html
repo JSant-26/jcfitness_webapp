@@ -1,0 +1,20 @@
+<!-- templates/members/payment_form.html -->
+<!-- prettier-ignore -->
+{% extends "layouts/base.html" %} 
+{% block title %} 
+{{ title }} 
+{% endblock %}
+
+{%block content %}
+
+<h1>{{ title }}</h1>
+<form method="post">
+  {% csrf_token %} {{ form.as_p }}
+  <button type="submit" class="button-primary">Guardar Cambios</button>
+</form>
+<p style="margin-top: 2rem">
+  <a href="{% url 'memberships-history' %}"
+    >&larr; Volver al historial sin guardar</a
+  >
+</p>
+{% endblock %}

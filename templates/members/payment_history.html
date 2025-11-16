@@ -1,11 +1,13 @@
 <!-- templates/members/payment_history.html -->
 
 <!-- prettier-ignore -->
+
 {% extends "layouts/base.html" %} 
-{% block title %} 
-Historial de Pagos 
-{%endblock %} 
+{% block title %}
+Historial de Pagos
+{% endblock%} 
 {% block content %}
+
 <h1>Membresías</h1>
 <div class="sub-nav">
   <a href="{% url 'memberships-active' %}">Activas</a>
@@ -14,7 +16,6 @@ Historial de Pagos
     >Historial de Pagos</a
   >
 </div>
-
 <h2>Historial Reciente de Pagos (Últimos 50)</h2>
 <table>
   <thead>
@@ -23,6 +24,8 @@ Historial de Pagos
       <th>Miembro</th>
       <th>Tipo de Pago</th>
       <th>Monto Pagado</th>
+      <th>Acciones</th>
+      <!-- ¡NUEVA COLUMNA! -->
     </tr>
   </thead>
   <tbody>
@@ -34,10 +37,17 @@ Historial de Pagos
       </td>
       <td>{{ payment.payment_type.name }}</td>
       <td>${{ payment.amount|floatformat:0 }}</td>
+      <td class="action-links">
+        <!-- ¡NUEVOS ENLACES! -->
+        <a href="{% url 'payment-update' payment.pk %}" class="edit">Editar</a>
+        <a href="{% url 'payment-delete' payment.pk %}" class="delete"
+          >Eliminar</a
+        >
+      </td>
     </tr>
     {% empty %}
     <tr>
-      <td colspan="4" style="text-align: center">
+      <td colspan="5" style="text-align: center">
         No se han registrado pagos.
       </td>
     </tr>

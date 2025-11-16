@@ -18,6 +18,11 @@ urlpatterns = [
     
     # Ruta de Pagos
     path('payments/', views.payment_view, name='payments'),
+    path('payments/<int:member_id>/process/', views.payment_view, name='payment-process'),
+    
+    # ¡NUEVAS RUTAS PARA EDITAR Y ELIMINAR PAGOS!
+    path('payments/<int:pk>/update/', views.PaymentUpdateView.as_view(), name='payment-update'),
+    path('payments/<int:pk>/delete/', views.PaymentDeleteView.as_view(), name='payment-delete'),
     
     # --- ¡RUTAS DE MEMBRESÍAS CORREGIDAS! ---
     path('memberships/', views.membership_active_view, name='memberships-active'), 

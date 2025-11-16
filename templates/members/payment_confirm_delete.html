@@ -1,0 +1,25 @@
+<!-- templates/members/payment_confirm_delete.html -->
+
+<!-- prettier-ignore -->
+
+{% extends "layouts/base.html" %} 
+{% block title %}
+Confirmar Eliminación de
+Pago
+{% endblock %} 
+  {% block content %}
+
+<h1>Eliminar Pago</h1>
+<form method="post">
+  {% csrf_token %}
+  <p>
+    ¿Estás seguro de que quieres eliminar el pago de
+    <strong>${{ object.amount|floatformat:0 }}</strong> para
+    <strong>{{ object.member.name }} {{ object.member.lastname }}</strong> del
+    día {{ object.payment_date|date:"d M, Y" }}?
+  </p>
+  <p><strong>Esta acción no se puede deshacer.</strong></p>
+  <button type="submit" style="background-color: #dc3545">Sí, eliminar</button>
+  <a href="{% url 'memberships-history' %}">Cancelar</a>
+</form>
+{% endblock %}

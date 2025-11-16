@@ -1,8 +1,16 @@
 <!-- templates/members/payments.html -->
-{% extends "layouts/base.html" %} {% block title %} Registro de Pagos -
-JCFitness {% endblock %} {% block content %}
 
+<!-- prettier-ignore -->
+
+{% extends "layouts/base.html" %}
+
+{% block title %}
+Registro de Pagos - JCFitness
+{% endblock %}
+
+{% block content %}
 <h1>Registro de Pagos</h1>
+
 <div style="margin: 1.5rem 0">
   <form method="GET" action="{% url 'payments' %}">
     <input
@@ -14,12 +22,13 @@ JCFitness {% endblock %} {% block content %}
     <button type="submit" class="button-primary">Buscar</button>
   </form>
 </div>
+
 <table>
   <thead>
     <tr>
       <th>Nombre</th>
       <th>Apellido</th>
-      <th style="text-align: center">Registrar Pago</th>
+      <th style="text-align: center">Acción</th>
     </tr>
   </thead>
   <tbody>
@@ -28,14 +37,13 @@ JCFitness {% endblock %} {% block content %}
       <td>{{ member.name }}</td>
       <td>{{ member.lastname|default:"" }}</td>
       <td style="text-align: center">
-        {% for ptype in payment_types %}
-        <form method="POST" style="display: inline-block; margin: 0 5px">
-          {% csrf_token %}
-          <input type="hidden" name="member_id" value="{{ member.id }}" />
-          <input type="hidden" name="payment_type_id" value="{{ ptype.id }}" />
-          <button type="submit" class="button-primary">{{ ptype.name }}</button>
-        </form>
-        {% endfor %}
+        <button
+          class="button-add open-modal-btn"
+          data-member-id="{{ member.id }}"
+          data-member-name="{{ member.name }} {{ member.lastname|default:'' }}"
+        >
+          Registrar Pago
+        </button>
       </td>
     </tr>
     {% empty %}
@@ -47,4 +55,48 @@ JCFitness {% endblock %} {% block content %}
     {% endfor %}
   </tbody>
 </table>
+
+<!-- ¡LA VENTANA MODAL! -->
+<div id="payment-modal" class="modal">
+  <div class="modal-content">
+    <span class="close-btn">&times;</span>
+    <h2 id="modal-title">Registrar Pago para ...</h2>
+    <form id="modal-form" method="POST" action="">
+      {% csrf_token %} {{ payment_form.as_p }}
+      <button type="submit" class="button-primary">Confirmar Pago</button>
+    </form>
+  </div>
+</div>
+
+<!-- JAVASCRIPT PARA CONTROLAR LA MODAL (se queda aquí por ahora) -->
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    const modal = document.getElementById("payment-modal");
+    const modalTitle = document.getElementById("modal-title");
+    const modalForm = document.getElementById("modal-form");
+    const closeBtn = document.querySelector(".close-btn");
+
+    document.querySelectorAll(".open-modal-btn").forEach((button) => {
+      button.addEventListener("click", function () {
+        const memberId = this.dataset.memberId;
+        const memberName = this.dataset.memberName;
+
+        modalTitle.textContent = `Registrar Pago para ${memberName}`;
+        modalForm.action = `/members/payments/${memberId}/process/`;
+
+        modal.style.display = "block";
+      });
+    });
+
+    function closeModal() {
+      modal.style.display = "none";
+    }
+    closeBtn.addEventListener("click", closeModal);
+    window.addEventListener("click", function (event) {
+      if (event.target == modal) {
+        closeModal();
+      }
+    });
+  });
+</script>
 {% endblock %}
