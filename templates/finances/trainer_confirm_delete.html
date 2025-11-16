@@ -1,0 +1,32 @@
+<!-- templates/finances/trainer_confirm_delete.html -->
+
+<!-- prettier-ignore -->
+{% extends "layouts/base.html" %}
+
+{% block title %}
+    Confirmar Eliminación
+{% endblock %}
+
+{% block content %}
+<h1>Eliminar Entrenador</h1>
+
+<form method="post">
+  {% csrf_token %}
+  <p>
+    ¿Estás seguro de que quieres eliminar al entrenador
+    <strong>"{{ object.name }} {{ object.lastname|default:'' }}"</strong>?
+  </p>
+  <p>Todos sus registros de pago también serán eliminados.</p>
+  <p><strong>Esta acción no se puede deshacer.</strong></p>
+
+  <button type="submit" style="background-color: var(--danger-color)">
+    Sí, eliminar
+  </button>
+  <a
+    href="{% url 'trainer-list' %}"
+    class="button"
+    style="background-color: grey; margin-left: 1rem"
+    >Cancelar</a
+  >
+</form>
+{% endblock %}

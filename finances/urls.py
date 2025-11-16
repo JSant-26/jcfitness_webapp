@@ -1,0 +1,21 @@
+# finances/urls.py
+
+from django.urls import path
+from . import views
+
+urlpatterns = [
+    # Rutas para Entrenadores
+    path('trainers/', views.trainer_list_view, name='trainer-list'),
+    path('trainers/payments/', views.trainer_payment_view, name='trainer-payment'),
+    
+    path('trainers/<int:pk>/update/', views.TrainerUpdateView.as_view(), name='trainer-update'),
+    path('trainers/<int:pk>/delete/', views.TrainerDeleteView.as_view(), name='trainer-delete'),
+
+    # Rutas para Tipos de Gastos
+    path('expenses/types/', views.expense_type_list_view, name='expense-type-list'),
+    path('expenses/types/<int:pk>/update/', views.ExpenseTypeUpdateView.as_view(), name='expense-type-update'),
+    path('expenses/types/<int:pk>/delete/', views.ExpenseTypeDeleteView.as_view(), name='expense-type-delete'),
+
+    # Ruta de Gastos
+    path('expenses/', views.expense_list_view, name='expense-list'),
+]

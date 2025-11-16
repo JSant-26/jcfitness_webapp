@@ -47,6 +47,18 @@
             class="nav-link {% if 'memberships' in request.resolver_match.url_name %}active{% endif %}"
             >Membresías</a
           >
+          <a
+            href="{% url 'trainer-list' %}"
+            class="nav-link {% if 'trainer' in request.resolver_match.url_name %}active{% endif %}"
+            >Entrenadores</a
+          >
+
+          <!-- ¡ENLACE HABILITADO! -->
+          <a
+            href="{% url 'expense-list' %}"
+            class="nav-link {% if 'expense' in request.resolver_match.url_name %}active{% endif %}"
+            >Gastos</a
+          >
 
           <a href="#" class="nav-link disabled">Ganancias</a>
         </nav>

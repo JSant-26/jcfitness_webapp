@@ -1,0 +1,15 @@
+<!-- templates/finances/trainer_form.html -->
+
+<!-- prettier-ignore -->
+{% extends "layouts/base.html" %} {% block title %} Editar Entrenador {% endblock %} {% block content %}
+<h1>Editar Entrenador</h1>
+
+<form method="post">
+  {% csrf_token %} {{ form.as_p }}
+  <button type="submit" class="button-primary">Guardar Cambios</button>
+</form>
+
+<p style="margin-top: 2rem">
+  <a href="{% url 'trainer-list' %}">&larr; Volver a la lista sin guardar</a>
+</p>
+{% endblock %}

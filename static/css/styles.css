@@ -1,6 +1,7 @@
 /* static/css/styles.css */
 :root {
   --primary-color: #007bff;
+  --secondary-color: #6c757d; /* ¡Nuevo color! */
   --sidebar-bg: #e8eff6;
   --sidebar-border: #dce5ee;
   --sidebar-hover: #d8e2ec;
@@ -97,6 +98,34 @@ body {
   overflow-x: auto;
 }
 
+/* --- ¡NUEVOS ESTILOS! --- */
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid var(--sidebar-border);
+}
+
+.date-selector-form {
+  display: flex;
+  align-items: center;
+  gap: 10px; /* Espacio entre los elementos */
+}
+
+.container {
+  display: grid;
+}
+
+.panel {
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+/* ------------------------ */
+
 /* --- Estilos para Componentes Específicos --- */
 
 /* Tablas */
@@ -107,20 +136,21 @@ table {
   background-color: var(--white);
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
 }
-
 th,
 td {
   border: 1px solid var(--sidebar-border);
   padding: 12px 15px;
   text-align: left;
 }
-
 th {
   background-color: #f2f2f2;
 }
-
 tr:nth-child(even) {
   background-color: var(--main-bg);
+}
+tfoot {
+  background-color: #f2f2f2;
+  font-weight: bold;
 }
 
 /* Estado de Membresía */
@@ -139,11 +169,12 @@ tr:nth-child(even) {
 
 /* Formularios */
 form {
-  max-width: 600px;
+  max-width: 100%; /* Permitimos que los forms ocupen todo el espacio de su contenedor */
 }
 
 input[type="text"],
 input[type="date"],
+input[type="number"],
 select {
   padding: 8px;
   margin-right: 10px;
@@ -161,7 +192,6 @@ button,
   color: var(--white);
   font-weight: bold;
 }
-
 button[type="submit"],
 .button-primary {
   background-color: var(--primary-color);
@@ -169,6 +199,9 @@ button[type="submit"],
 .button-add {
   background-color: var(--success-color);
 }
+.button-secondary {
+  background-color: var(--secondary-color);
+} /* ¡Nuevo estilo! */
 
 /* Enlaces de Acciones */
 .action-links a {
@@ -209,7 +242,7 @@ button[type="submit"],
   margin: 0;
 }
 
-/* --- ¡NUEVOS ESTILOS PARA LA MODAL! --- */
+/* Modal */
 .modal {
   display: none;
   position: fixed;
@@ -222,7 +255,6 @@ button[type="submit"],
   background-color: rgba(0, 0, 0, 0.5);
   animation: fadeIn 0.3s;
 }
-
 .modal-content {
   background-color: #fefefe;
   margin: 10% auto;
@@ -234,7 +266,6 @@ button[type="submit"],
   position: relative;
   animation: slideIn 0.3s;
 }
-
 .close-btn {
   color: #aaa;
   float: right;
@@ -242,13 +273,11 @@ button[type="submit"],
   font-weight: bold;
   cursor: pointer;
 }
-
 .close-btn:hover,
 .close-btn:focus {
   color: black;
   text-decoration: none;
 }
-
 @keyframes fadeIn {
   from {
     opacity: 0;
@@ -257,7 +286,6 @@ button[type="submit"],
     opacity: 1;
   }
 }
-
 @keyframes slideIn {
   from {
     top: -50px;

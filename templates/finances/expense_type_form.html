@@ -1,0 +1,16 @@
+<!-- templates/finances/expense_type_form.html -->
+{% extends "layouts/base.html" %} {% block title %} Editar Tipo de Gasto
+{%endblock %} {% block content %}
+<h1>Editar Tipo de Gasto</h1>
+
+<form method="post">
+  {% csrf_token %} {{ form.as_p }}
+  <button type="submit" class="button-primary">Guardar Cambios</button>
+</form>
+
+<p style="margin-top: 2rem">
+  <a href="{% url 'expense-type-list' %}"
+    >&larr; Volver a la lista sin guardar</a
+  >
+</p>
+{% endblock %}

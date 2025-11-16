@@ -1,0 +1,81 @@
+<!-- templates/finances/expense_list.html -->
+
+<!-- prettier-ignore -->
+
+{% extends "layouts/base.html" %} 
+{% block title %} 
+Registro de Gastos
+{%endblock %} {% block content %}
+<h1>Registro de Gastos</h1>
+
+<!-- Barra superior con selector de fecha y botón de gestión -->
+<div class="top-bar">
+  <form
+    method="GET"
+    action="{% url 'expense-list' %}"
+    class="date-selector-form"
+  >
+    <label for="date-selector">Mostrando gastos para:</label>
+    <input
+      type="date"
+      id="date-selector"
+      name="date"
+      value="{{ selected_date|date:'Y-m-d' }}"
+    />
+    <button type="submit" class="button-primary">Ver Día</button>
+  </form>
+  <a href="{% url 'expense-type-list' %}" class="button button-secondary"
+    >Gestionar Tipos de Gasto</a
+  >
+</div>
+
+<div class="container" style="grid-template-columns: 1fr 2fr; gap: 2rem">
+  <!-- Panel para registrar gastos -->
+  <div class="panel">
+    <h2>Registrar Gasto</h2>
+    <form method="POST">
+      {% csrf_token %} {{ form.as_p }}
+      <button type="submit" class="button-add">Guardar Gasto</button>
+    </form>
+  </div>
+
+  <!-- Panel con el resumen del día -->
+  <div class="panel">
+    <h2>Resumen del Día: {{ selected_date|date:"d M, Y" }}</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Concepto</th>
+          <th style="text-align: right">Monto</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Pagos a Entrenadores</td>
+          <td style="text-align: right">
+            ${{ trainer_payment_total|floatformat:0 }}
+          </td>
+        </tr>
+        {% for expense in manual_expenses %}
+        <tr>
+          <td>{{ expense.expense_type.name }}</td>
+          <td style="text-align: right">${{ expense.amount|floatformat:0 }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+      <tfoot>
+        <tr style="font-weight: bold; border-top: 2px solid #333">
+          <td>Total Gastos del Día</td>
+          <td style="text-align: right">${{ grand_total|floatformat:0 }}</td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</div>
+
+<!-- Estilos locales eliminados, ahora todo está en styles.css -->
+{% endblock %} ```**Cambios clave:** * He creado un `
+<div class="top-bar">
+  ` para contener la barra superior. * He movido el botón "Gestionar Tipos de
+  Gasto" dentro de esa barra y le he dado la clase `button-secondary`.
+</div>

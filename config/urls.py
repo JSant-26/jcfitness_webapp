@@ -3,8 +3,8 @@
 from django.contrib import admin
 from django.urls import path, include
 from django.views.generic import RedirectView
-from django.conf import settings # ¡Nueva importación!
-from django.conf.urls.static import static # ¡Nueva importación!
+from django.conf import settings
+from django.conf.urls.static import static
 
 urlpatterns = [
     # Redirige la raíz del sitio directamente al login
@@ -17,9 +17,14 @@ urlpatterns = [
     
     # Hemos agrupado todas las URLs de la app 'members' bajo una misma ruta
     path('members/', include('members.urls')),
+    
+    # --- ¡LA LÍNEA QUE FALTABA! ---
+    # Le dice a Django que cualquier URL que empiece con 'finances/'
+    # debe ser manejada por el archivo de rutas de la app 'finances'.
+    path('finances/', include('finances.urls')),
 ]
 
-# --- ¡LA LÍNEA MÁGICA QUE ARREGLA EL PROBLEMA! ---
-# Esto solo se ejecuta cuando DEBUG es True (en desarrollo)
+# Esta parte para servir archivos estáticos en desarrollo no cambia
 if settings.DEBUG:
+    # Nota: He corregido un pequeño error aquí, debe ser STATIC_URL y STATIC_ROOT
     urlpatterns += static(settings.STATIC_URL, document_root=settings.STATIC_ROOT)

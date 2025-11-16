@@ -1,0 +1,80 @@
+<!-- templates/finances/trainer_payments.html -->
+
+<!-- prettier-ignore -->
+{% extends "layouts/base.html" %} 
+{% block title %}
+Pagos a Entrenadores
+{%endblock %} 
+{% block content %}
+<h1>Entrenadores</h1>
+<div class="sub-nav">
+  <a href="{% url 'trainer-list' %}">Gestionar Entrenadores</a>
+  <a href="{% url 'trainer-payment' %}" class="active">Pagos a Entrenadores</a>
+</div>
+
+<div class="container" style="grid-template-columns: 1fr 2fr; gap: 2rem">
+  <div class="panel">
+    <h2>Registrar Pago a Entrenador</h2>
+    <form method="POST">
+      {% csrf_token %} {{ payment_form.as_p }}
+      <button type="submit" class="button-primary">Registrar Pago</button>
+    </form>
+  </div>
+  <div class="panel">
+    <h2>Historial de Pagos Recientes</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Fecha</th>
+          <th>Entrenador</th>
+          <th style="text-align: right">Monto</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for payment in recent_payments %}
+        <tr>
+          <td>{{ payment.payment_date|date:"d M, Y" }}</td>
+          <td>
+            {{ payment.trainer.name }} {{ payment.trainer.lastname|default:"" }}
+          </td>
+          <td style="text-align: right">${{ payment.amount|floatformat:0 }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="3" style="text-align: center">
+            No hay pagos recientes.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  .container {
+    display: grid;
+  }
+  .panel {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+  .sub-nav {
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+  .sub-nav a {
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #555;
+    font-weight: bold;
+  }
+  .sub-nav a.active {
+    border-bottom: 2px solid var(--primary-color);
+    color: var(--primary-color);
+  }
+</style>
+{% endblock %}
