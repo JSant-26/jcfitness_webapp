@@ -18,4 +18,8 @@ urlpatterns = [
 
     # Ruta de Gastos
     path('expenses/', views.expense_list_view, name='expense-list'),
+
+    # ¡NUEVAS RUTAS PARA EDITAR Y ELIMINAR GASTOS!
+    path('expenses/<int:pk>/update/', views.ExpenseUpdateView.as_view(), name='expense-update'),
+    path('expenses/<int:pk>/delete/', views.ExpenseDeleteView.as_view(), name='expense-delete'),
 ]

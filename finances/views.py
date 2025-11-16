@@ -20,7 +20,7 @@ class TrainerOwnerMixin(UserPassesTestMixin):
 
 # --- VISTA PARA LA SUB-PESTAÑA "GESTIONAR ENTRENADORES" ---
 @login_required
-def trainer_list_view(request): # <-- ¡Este es el nombre correcto!
+def trainer_list_view(request):
     try:
         current_gym = request.user.profile.gym
     except (AttributeError, TypeError):
@@ -51,7 +51,7 @@ class TrainerDeleteView(LoginRequiredMixin, TrainerOwnerMixin, DeleteView):
 
 # --- VISTA PARA LA SUB-PESTAÑA "PAGOS A ENTRENADORES" ---
 @login_required
-def trainer_payment_view(request): # <-- ¡Este es el nombre correcto!
+def trainer_payment_view(request):
     try:
         current_gym = request.user.profile.gym
     except (AttributeError, TypeError):
@@ -67,7 +67,6 @@ def trainer_payment_view(request): # <-- ¡Este es el nombre correcto!
     context = {'payment_form': payment_form, 'recent_payments': recent_payments}
     return render(request, 'finances/trainer_payments.html', context)
 
-# ... (El resto de vistas de Gastos) ...
 @login_required
 def expense_type_list_view(request):
     try:
@@ -126,3 +125,34 @@ def expense_list_view(request):
         'trainer_payment_total': trainer_payment_total, 'grand_total': grand_total,
     }
     return render(request, 'finances/expense_list.html', context)
+
+# --- ¡NUEVAS VISTAS PARA EDITAR Y ELIMINAR GASTOS! ---
+class ExpenseUpdateView(LoginRequiredMixin, TrainerOwnerMixin, UpdateView):
+    model = Expense
+    form_class = ExpenseForm
+    template_name = 'finances/expense_form.html'
+    
+    def get_success_url(self):
+        # Redirigir de vuelta al día del gasto que se editó
+        expense_date = self.object.expense_date.isoformat()
+        return f"{reverse_lazy('expense-list')}?date={expense_date}"
+
+    def get_form_kwargs(self):
+        # Pasamos el 'gym' al constructor del formulario
+        kwargs = super().get_form_kwargs()
+        kwargs['gym'] = self.request.user.profile.gym
+        return kwargs
+
+    def get_context_data(self, **kwargs):
+        context = super().get_context_data(**kwargs)
+        context['title'] = "Editar Gasto"
+        return context
+
+class ExpenseDeleteView(LoginRequiredMixin, TrainerOwnerMixin, DeleteView):
+    model = Expense
+    template_name = 'finances/expense_confirm_delete.html'
+    
+    def get_success_url(self):
+        # Redirigir de vuelta al día del gasto que se eliminó
+        expense_date = self.object.expense_date.isoformat()
+        return f"{reverse_lazy('expense-list')}?date={expense_date}"

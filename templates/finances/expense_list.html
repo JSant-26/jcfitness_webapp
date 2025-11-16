@@ -47,6 +47,8 @@ Registro de Gastos
         <tr>
           <th>Concepto</th>
           <th style="text-align: right">Monto</th>
+          <th>Acciones</th>
+          <!-- ¡NUEVA COLUMNA! -->
         </tr>
       </thead>
       <tbody>
@@ -55,27 +57,34 @@ Registro de Gastos
           <td style="text-align: right">
             ${{ trainer_payment_total|floatformat:0 }}
           </td>
+          <td>(Automático)</td>
+          <!-- Celda vacía para alinear -->
         </tr>
         {% for expense in manual_expenses %}
         <tr>
           <td>{{ expense.expense_type.name }}</td>
           <td style="text-align: right">${{ expense.amount|floatformat:0 }}</td>
+          <td class="action-links">
+            <!-- ¡NUEVOS ENLACES! -->
+            <a href="{% url 'expense-update' expense.pk %}" class="edit"
+              >Editar</a
+            >
+            <a href="{% url 'expense-delete' expense.pk %}" class="delete"
+              >Eliminar</a
+            >
+          </td>
         </tr>
         {% endfor %}
       </tbody>
       <tfoot>
-        <tr style="font-weight: bold; border-top: 2px solid #333">
+        <tr>
           <td>Total Gastos del Día</td>
           <td style="text-align: right">${{ grand_total|floatformat:0 }}</td>
+          <td></td>
+          <!-- Celda vacía para alinear -->
         </tr>
       </tfoot>
     </table>
   </div>
 </div>
-
-<!-- Estilos locales eliminados, ahora todo está en styles.css -->
-{% endblock %} ```**Cambios clave:** * He creado un `
-<div class="top-bar">
-  ` para contener la barra superior. * He movido el botón "Gestionar Tipos de
-  Gasto" dentro de esa barra y le he dado la clase `button-secondary`.
-</div>
+{% endblock %}

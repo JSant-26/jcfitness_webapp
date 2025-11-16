@@ -1,0 +1,23 @@
+<!-- templates/finances/expense_confirm_delete.html -->
+{% extends "layouts/base.html" %} {% block title %}Confirmar Eliminación de
+Gasto{% endblock %} {% block content %}
+<h1>Eliminar Gasto</h1>
+<form method="post">
+  {% csrf_token %}
+  <p>
+    ¿Estás seguro de que quieres eliminar el gasto de
+    <strong>{{ object.expense_type.name }}</strong> por un monto de
+    <strong>${{ object.amount|floatformat:0 }}</strong>?
+  </p>
+  <p><strong>Esta acción no se puede deshacer.</strong></p>
+  <button type="submit" style="background-color: var(--danger-color)">
+    Sí, eliminar
+  </button>
+  <a
+    href="{% url 'expense-list' %}?date={{ object.expense_date|date:'Y-m-d' }}"
+    class="button"
+    style="background-color: grey; margin-left: 1rem"
+    >Cancelar</a
+  >
+</form>
+{% endblock %}
