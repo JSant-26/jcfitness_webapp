@@ -6,16 +6,20 @@ from django.views.generic import UpdateView, DeleteView
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.db.models import Sum
-from datetime import date
+from django.db.models.functions import TruncMonth
+from datetime import date, datetime
 from decimal import Decimal
 from .models import Trainer, TrainerPayment, ExpenseType, Expense
 from .forms import TrainerForm, TrainerPaymentForm, ExpenseTypeForm, ExpenseForm
+from members.models import Payment
 
 class TrainerOwnerMixin(UserPassesTestMixin):
     def test_func(self):
         obj = self.get_object()
         if hasattr(obj, 'gym'):
             return self.request.user.profile.gym == obj.gym
+        elif hasattr(obj, 'member'):
+             return self.request.user.profile.gym == obj.member.gym
         return False
 
 # --- VISTA PARA LA SUB-PESTAÑA "GESTIONAR ENTRENADORES" ---
@@ -49,23 +53,37 @@ class TrainerDeleteView(LoginRequiredMixin, TrainerOwnerMixin, DeleteView):
     template_name = 'finances/trainer_confirm_delete.html'
     success_url = reverse_lazy('trainer-list')
 
-# --- VISTA PARA LA SUB-PESTAÑA "PAGOS A ENTRENADORES" ---
+# --- VISTA DE PAGO A ENTRENADORES ACTUALIZADA ---
 @login_required
 def trainer_payment_view(request):
     try:
         current_gym = request.user.profile.gym
     except (AttributeError, TypeError):
         return redirect('dashboard')
+
     if request.method == 'POST':
         payment_form = TrainerPaymentForm(request.POST, gym=current_gym)
         if payment_form.is_valid():
-            payment_form.save()
+            # No guardamos directamente para poder modificar la fecha
+            new_payment = payment_form.save(commit=False)
+            
+            # ¡LA CORRECCIÓN ESTÁ AQUÍ!
+            # La fecha viene directamente del formulario y se asigna.
+            # No se usa datetime.now()
+            new_payment.payment_date = payment_form.cleaned_data['payment_date']
+            
+            new_payment.save()
             return redirect('trainer-payment')
     else:
         payment_form = TrainerPaymentForm(gym=current_gym)
+    
     recent_payments = TrainerPayment.objects.filter(trainer__gym=current_gym).order_by('-payment_date')[:25]
-    context = {'payment_form': payment_form, 'recent_payments': recent_payments}
+    context = {
+        'payment_form': payment_form,
+        'recent_payments': recent_payments,
+    }
     return render(request, 'finances/trainer_payments.html', context)
+
 
 @login_required
 def expense_type_list_view(request):
@@ -156,3 +174,67 @@ class ExpenseDeleteView(LoginRequiredMixin, TrainerOwnerMixin, DeleteView):
         # Redirigir de vuelta al día del gasto que se eliminó
         expense_date = self.object.expense_date.isoformat()
         return f"{reverse_lazy('expense-list')}?date={expense_date}"
+
+@login_required
+def daily_earnings_view(request):
+    try:
+        current_gym = request.user.profile.gym
+    except (AttributeError, TypeError):
+        return redirect('dashboard')
+    selected_date_str = request.GET.get('date', date.today().isoformat())
+    selected_date = date.fromisoformat(selected_date_str)
+    daily_payments = Payment.objects.filter(member__gym=current_gym, payment_date__date=selected_date)
+    total_earnings = daily_payments.aggregate(total=Sum('amount'))['total'] or Decimal('0.00')
+    manual_expenses_total = Expense.objects.filter(gym=current_gym, expense_date=selected_date).aggregate(total=Sum('amount'))['total'] or Decimal('0.00')
+    trainer_payment_total = TrainerPayment.objects.filter(trainer__gym=current_gym, payment_date=selected_date).aggregate(total=Sum('amount'))['total'] or Decimal('0.00')
+    total_expenses = manual_expenses_total + trainer_payment_total
+    net_earnings = total_earnings - total_expenses
+    context = {
+        'selected_date': selected_date, 'daily_payments': daily_payments.order_by('-payment_date'),
+        'total_earnings': total_earnings, 'total_expenses': total_expenses,
+        'net_earnings': net_earnings,
+    }
+    return render(request, 'finances/daily_earnings.html', context)
+
+@login_required
+def monthly_earnings_view(request):
+    try:
+        current_gym = request.user.profile.gym
+    except (AttributeError, TypeError):
+        return redirect('dashboard')
+    earnings_data = Payment.objects.filter(
+        member__gym=current_gym
+    ).annotate(
+        month=TruncMonth('payment_date')
+    ).values(
+        'month'
+    ).annotate(
+        total_earnings=Sum('amount')
+    ).order_by('-month')
+    manual_expenses_data = Expense.objects.filter(
+        gym=current_gym
+    ).annotate(
+        month=TruncMonth('expense_date')
+    ).values('month').annotate(total=Sum('amount')).order_by('-month')
+    trainer_payments_data = TrainerPayment.objects.filter(
+        trainer__gym=current_gym
+    ).annotate(
+        month=TruncMonth('payment_date')
+    ).values('month').annotate(total=Sum('amount')).order_by('-month')
+    manual_expenses_dict = {item['month'].strftime('%Y-%m'): item['total'] for item in manual_expenses_data}
+    trainer_payments_dict = {item['month'].strftime('%Y-%m'): item['total'] for item in trainer_payments_data}
+    summary = []
+    for earning in earnings_data:
+        month_key = earning['month'].strftime('%Y-%m')
+        manual_expense = manual_expenses_dict.get(month_key, Decimal('0.00'))
+        trainer_payment = trainer_payments_dict.get(month_key, Decimal('0.00'))
+        total_expenses = manual_expense + trainer_payment
+        net_earning = earning['total_earnings'] - total_expenses
+        summary.append({
+            'month': earning['month'],
+            'total_earnings': earning['total_earnings'],
+            'total_expenses': total_expenses,
+            'net_earning': net_earning,
+        })
+    context = { 'summary': summary }
+    return render(request, 'finances/monthly_earnings.html', context)

@@ -4,12 +4,16 @@
 
 {% extends "layouts/base.html" %}
 
-{% block title %}
-Registro de Pagos - JCFitness
-{% endblock %}
+{% block title %}Registro de Pagos - JCFitness{% endblock %}
 
 {% block content %}
-<h1>Registro de Pagos</h1>
+<div class="top-bar">
+  <h1>Registro de Pagos</h1>
+  <!-- ¡NUEVO BOTÓN DE GESTIÓN! -->
+  <a href="{% url 'payment-type-list' %}" class="button button-secondary"
+    >Gestionar Planes de Pago</a
+  >
+</div>
 
 <div style="margin: 1.5rem 0">
   <form method="GET" action="{% url 'payments' %}">
@@ -56,7 +60,7 @@ Registro de Pagos - JCFitness
   </tbody>
 </table>
 
-<!-- ¡LA VENTANA MODAL! -->
+<!-- Ventana Modal -->
 <div id="payment-modal" class="modal">
   <div class="modal-content">
     <span class="close-btn">&times;</span>
@@ -68,7 +72,7 @@ Registro de Pagos - JCFitness
   </div>
 </div>
 
-<!-- JAVASCRIPT PARA CONTROLAR LA MODAL (se queda aquí por ahora) -->
+<!-- JavaScript para la Modal -->
 <script>
   document.addEventListener("DOMContentLoaded", function () {
     const modal = document.getElementById("payment-modal");

@@ -1,0 +1,28 @@
+<!-- templates/members/payment_type_confirm_delete.html -->
+{% extends "layouts/base.html" %} {% block title %} Confirmar Eliminación
+{%endblock %} {% block content %}
+<h1>Eliminar Plan de Pago</h1>
+
+<form method="post">
+  {% csrf_token %}
+  <p>
+    ¿Estás seguro de que quieres eliminar el plan de pago
+    <strong>"{{ object.name }}"</strong>?
+  </p>
+  <p>
+    Los pagos pasados que usaron este plan no se verán afectados, pero no podrás
+    registrar nuevos pagos con este tipo.
+  </p>
+  <p><strong>Esta acción no se puede deshacer.</strong></p>
+
+  <button type="submit" style="background-color: var(--danger-color)">
+    Sí, eliminar
+  </button>
+  <a
+    href="{% url 'payment-type-list' %}"
+    class="button"
+    style="background-color: grey; margin-left: 1rem"
+    >Cancelar</a
+  >
+</form>
+{% endblock %}

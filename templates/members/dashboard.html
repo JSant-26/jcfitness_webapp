@@ -1,72 +1,36 @@
-<!-- templates/members/attendance.html -->
-{% extends "layouts/base.html" %} {% block title %}Control de Asistencia -
-JCFitness{% endblock %} {% block content %}
-<h1>Control de Asistencia</h1>
+<!-- templates/members/dashboard.html -->
+{% extends "layouts/base.html" %} {% block title %} Dashboard - JCFitness
+{%endblock %} {% block content %}
+<h1>Resumen General - {{ user.profile.gym.name }}</h1>
 
-<div class="dashboard-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem">
-  <!-- Panel para registrar Check-in -->
-  <div class="card" style="text-align: left">
-    <h3>Registrar Entrada</h3>
-    <form method="POST">
-      {% csrf_token %}
-      <select
-        name="check_in_member_id"
-        required
-        style="width: 70%; padding: 0.5rem; margin-bottom: 1rem"
-      >
-        <option value="" disabled selected>Selecciona un miembro...</option>
-        {% for member in all_members %}
-        <option value="{{ member.pk }}">
-          {{ member.name }} {{ member.lastname }}
-        </option>
-        {% endfor %}
-      </select>
-      <button type="submit" class="button-add">Registrar</button>
-    </form>
+<div class="dashboard-grid">
+  <div class="card">
+    <h3>Ganancias de Hoy</h3>
+    <p class="value">${{ ganancias_hoy|floatformat:0 }}</p>
   </div>
+  <div class="card">
+    <h3>Miembros Presentes</h3>
+    <p class="value">{{ miembros_presentes }}</p>
+  </div>
+  <div class="card">
+    <h3>Membresías Activas</h3>
+    <p class="value">{{ membresias_activas }}</p>
+  </div>
+  <div class="card">
+    <h3>Por Vencer (7 días)</h3>
+    <p class="value">{{ por_vencer }}</p>
+  </div>
+</div>
 
-  <!-- Panel para ver quién está dentro -->
-  <div class="card" style="text-align: left">
-    <h3>Miembros Dentro del Gimnasio</h3>
-    <table>
-      <thead>
-        <tr>
-          <th>Nombre</th>
-          <th>Hora de Entrada</th>
-          <th>Acción</th>
-        </tr>
-      </thead>
-      <tbody>
-        {% for att in active_attendances %}
-        <tr>
-          <td>{{ att.member.name }} {{ att.member.lastname }}</td>
-          <td>{{ att.check_in_time|date:"H:i" }}</td>
-          <td>
-            <form method="POST" style="margin: 0">
-              {% csrf_token %}
-              <input
-                type="hidden"
-                name="check_out_attendance_id"
-                value="{{ att.pk }}"
-              />
-              <button
-                type="submit"
-                style="background-color: #ffc107; color: black"
-              >
-                Registrar Salida
-              </button>
-            </form>
-          </td>
-        </tr>
-        {% empty %}
-        <tr>
-          <td colspan="3" style="text-align: center">
-            Nadie ha registrado entrada todavía.
-          </td>
-        </tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
+<!-- Botón de actualización -->
+<div style="text-align: center; margin-top: 2rem">
+  <a href="{% url 'dashboard' %}" class="button button-secondary"
+    >Actualizar Datos</a
+  >
+</div>
+
+<!-- Espacio futuro para las métricas y gráficos -->
+<div id="metrics-section" style="margin-top: 3rem">
+  <!-- Aquí irán los gráficos de asistencia y finanzas que implementaremos después -->
 </div>
 {% endblock %}

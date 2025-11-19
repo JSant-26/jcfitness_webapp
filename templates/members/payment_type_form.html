@@ -1,0 +1,16 @@
+<!-- templates/members/payment_type_form.html -->
+{% extends "layouts/base.html" %} {% block title %} Editar Plan de Pago
+{%endblock %} {% block content %}
+<h1>Editar Plan de Pago</h1>
+
+<form method="post">
+  {% csrf_token %} {{ form.as_p }}
+  <button type="submit" class="button-primary">Guardar Cambios</button>
+</form>
+
+<p style="margin-top: 2rem">
+  <a href="{% url 'payment-type-list' %}"
+    >&larr; Volver a la lista sin guardar</a
+  >
+</p>
+{% endblock %}

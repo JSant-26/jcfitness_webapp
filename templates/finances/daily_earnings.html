@@ -1,0 +1,95 @@
+<!-- templates/finances/daily_earnings.html -->
+{% extends "layouts/base.html" %} {% block title %}Ganancias Diarias
+{%endblock%} {% block content %}
+<h1>Ganancias</h1>
+<div class="sub-nav">
+  <a href="{% url 'daily-earnings' %}" class="active">Ganancias del Día</a>
+  <a href="{% url 'monthly-earnings' %}">Ganancias del Mes</a>
+</div>
+
+<div class="top-bar">
+  <form
+    method="GET"
+    action="{% url 'daily-earnings' %}"
+    class="date-selector-form"
+  >
+    <label for="date-selector">Mostrando ganancias para:</label>
+    <input
+      type="date"
+      id="date-selector"
+      name="date"
+      value="{{ selected_date|date:'Y-m-d' }}"
+    />
+    <button type="submit" class="button-primary">Ver Día</button>
+  </form>
+</div>
+
+<!-- Resumen del día -->
+<div class="dashboard-grid" style="grid-template-columns: repeat(3, 1fr)">
+  <div class="card">
+    <h3>Ingresos Brutos</h3>
+    <p class="value" style="color: var(--success-color)">
+      ${{ total_earnings|floatformat:0 }}
+    </p>
+  </div>
+  <div class="card">
+    <h3>Gastos Totales</h3>
+    <p class="value" style="color: var(--danger-color)">
+      ${{ total_expenses|floatformat:0 }}
+    </p>
+  </div>
+  <div class="card">
+    <h3>Ganancia Neta</h3>
+    <p class="value">${{ net_earnings|floatformat:0 }}</p>
+  </div>
+</div>
+
+<!-- Detalle de pagos -->
+<h2 style="margin-top: 2rem">Detalle de Ingresos del Día</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Hora</th>
+      <th>Miembro</th>
+      <th>Tipo de Pago</th>
+      <th style="text-align: right">Monto</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for payment in daily_payments %}
+    <tr>
+      <td>{{ payment.payment_date|date:"H:i" }}</td>
+      <td>
+        {{ payment.member.name }} {{ payment.member.lastname|default:"" }}
+      </td>
+      <td>{{ payment.payment_type.name }}</td>
+      <td style="text-align: right">${{ payment.amount|floatformat:0 }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="4" style="text-align: center">
+        No se registraron ingresos este día.
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<style>
+  .sub-nav {
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+  .sub-nav a {
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #555;
+    font-weight: bold;
+  }
+  .sub-nav a.active {
+    border-bottom: 2px solid var(--primary-color);
+    color: var(--primary-color);
+  }
+</style>
+{% endblock %}

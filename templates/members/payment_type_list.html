@@ -1,0 +1,69 @@
+<!-- templates/members/payment_type_list.html -->
+
+<!-- prettier ignore -->
+
+{% extends "layouts/base.html" %} {% block title %} Gestionar Planes de Pago
+{%endblock %} {% block content %}
+<h1>Gestionar Planes de Pago</h1>
+
+<div class="container" style="grid-template-columns: 1fr 2fr; gap: 2rem">
+  <!-- Panel para añadir un nuevo tipo de pago -->
+  <div class="panel">
+    <h2>Añadir Nuevo Plan</h2>
+    <form method="POST">
+      {% csrf_token %} {{ form.as_p }}
+      <button type="submit" class="button-add">Guardar Plan</button>
+    </form>
+  </div>
+
+  <!-- Panel con la lista de tipos de pago existentes -->
+  <div class="panel">
+    <h2>Planes Actuales</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Nombre del Plan</th>
+          <th style="text-align: right">Precio</th>
+          <th style="text-align: right">Duración (Días)</th>
+          <th>Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for ptype in payment_types %}
+        <tr>
+          <td>{{ ptype.name }}</td>
+          <td style="text-align: right">${{ ptype.price|floatformat:0 }}</td>
+          <td style="text-align: right">{{ ptype.duration_days }}</td>
+          <td class="action-links">
+            <a href="{% url 'payment-type-update' ptype.pk %}" class="edit"
+              >Editar</a
+            >
+            <a href="{% url 'payment-type-delete' ptype.pk %}" class="delete"
+              >Eliminar</a
+            >
+          </td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="4" style="text-align: center">
+            No has definido planes de pago.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<style>
+  .container {
+    display: grid;
+  }
+  .panel {
+    background: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  }
+</style>
+{% endblock %}

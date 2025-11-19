@@ -1,0 +1,61 @@
+<!-- templates/finances/monthly_earnings.html -->
+{% extends "layouts/base.html" %} {% block title %}Ganancias
+Mensuales{%endblock%} {% block content %}
+<h1>Ganancias</h1>
+<div class="sub-nav">
+  <a href="{% url 'daily-earnings' %}">Ganancias del Día</a>
+  <a href="{% url 'monthly-earnings' %}" class="active">Ganancias del Mes</a>
+</div>
+
+<h2>Resumen Mensual de Ganancias</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Mes</th>
+      <th style="text-align: right">Ingresos Brutos</th>
+      <th style="text-align: right">Gastos Totales</th>
+      <th style="text-align: right">Ganancia Neta</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in summary %}
+    <tr>
+      <td>{{ item.month|date:"F Y" }}</td>
+      <td style="text-align: right; color: var(--success-color)">
+        ${{ item.total_earnings|floatformat:0 }}
+      </td>
+      <td style="text-align: right; color: var(--danger-color)">
+        ${{ item.total_expenses|floatformat:0 }}
+      </td>
+      <td style="text-align: right; font-weight: bold">
+        ${{ item.net_earning|floatformat:0 }}
+      </td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="4" style="text-align: center">
+        No hay datos de ganancias para mostrar.
+      </td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<style>
+  .sub-nav {
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+    margin-bottom: 20px;
+  }
+  .sub-nav a {
+    padding: 10px 15px;
+    text-decoration: none;
+    color: #555;
+    font-weight: bold;
+  }
+  .sub-nav a.active {
+    border-bottom: 2px solid var(--primary-color);
+    color: var(--primary-color);
+  }
+</style>
+{% endblock %}

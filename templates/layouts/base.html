@@ -60,7 +60,12 @@
             >Gastos</a
           >
 
-          <a href="#" class="nav-link disabled">Ganancias</a>
+          <!-- ¡ENLACE HABILITADO! -->
+          <a
+            href="{% url 'daily-earnings' %}"
+            class="nav-link {% if 'earnings' in request.resolver_match.url_name %}active{% endif %}"
+            >Ganancias</a
+          >
         </nav>
         <div class="sidebar-footer">
           <span

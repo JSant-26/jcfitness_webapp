@@ -16,7 +16,7 @@ urlpatterns = [
     path('attendance/', views.attendance_view, name='attendance'),
     path('attendance/history/', views.attendance_history_view, name='attendance-history'),
     
-    # Ruta de Pagos
+    # Rutas de Pagos a Miembros
     path('payments/', views.payment_view, name='payments'),
     path('payments/<int:member_id>/process/', views.payment_view, name='payment-process'),
     
@@ -24,8 +24,13 @@ urlpatterns = [
     path('payments/<int:pk>/update/', views.PaymentUpdateView.as_view(), name='payment-update'),
     path('payments/<int:pk>/delete/', views.PaymentDeleteView.as_view(), name='payment-delete'),
     
-    # --- ¡RUTAS DE MEMBRESÍAS CORREGIDAS! ---
+    # Rutas de Membresías
     path('memberships/', views.membership_active_view, name='memberships-active'), 
     path('memberships/expired/', views.membership_expired_view, name='memberships-expired'),
     path('memberships/history/', views.payment_history_view, name='memberships-history'),
+
+    # ¡NUEVAS RUTAS PARA GESTIONAR TIPOS DE PAGO!
+    path('payment-types/', views.payment_type_list_view, name='payment-type-list'),
+    path('payment-types/<int:pk>/update/', views.PaymentTypeUpdateView.as_view(), name='payment-type-update'),
+    path('payment-types/<int:pk>/delete/', views.PaymentTypeDeleteView.as_view(), name='payment-type-delete'),
 ]

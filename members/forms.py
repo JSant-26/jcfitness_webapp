@@ -56,3 +56,14 @@ class PaymentUpdateForm(forms.ModelForm):
 
         if gym:
             self.fields['payment_type'].queryset = PaymentType.objects.filter(gym=gym)
+
+# --- ¡NUEVO FORMULARIO PARA GESTIONAR TIPOS DE PAGO! ---
+class PaymentTypeForm(forms.ModelForm):
+    class Meta:
+        model = PaymentType
+        fields = ['name', 'price', 'duration_days']
+        labels = {
+            'name': 'Nombre del Plan',
+            'price': 'Precio',
+            'duration_days': 'Duración (en días)',
+        }
