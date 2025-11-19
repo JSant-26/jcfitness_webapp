@@ -18,10 +18,9 @@ urlpatterns = [
     # Hemos agrupado todas las URLs de la app 'members' bajo una misma ruta
     path('members/', include('members.urls')),
     
-    # --- ¡LA LÍNEA QUE FALTABA! ---
-    # Le dice a Django que cualquier URL que empiece con 'finances/'
-    # debe ser manejada por el archivo de rutas de la app 'finances'.
     path('finances/', include('finances.urls')),
+    
+    path('reports/', include('reports.urls')),
 ]
 
 # Esta parte para servir archivos estáticos en desarrollo no cambia

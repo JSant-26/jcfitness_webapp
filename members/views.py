@@ -112,7 +112,6 @@ def attendance_view(request):
         if 'check_in_member_id' in request.POST:
             member_id = request.POST.get('check_in_member_id')
             member = Member.objects.get(pk=member_id, gym=current_gym)
-            # Solo registrar si no tiene una sesión activa
             if not Attendance.objects.filter(member=member, check_in_time__lte=now, check_out_time__gte=now).exists():
                 check_in_time = now
                 auto_check_out_time = check_in_time + timedelta(hours=2)
@@ -135,7 +134,6 @@ def attendance_view(request):
         members = members.filter(Q(name__icontains=search_query) | Q(lastname__icontains=search_query))
     members = members.order_by('name')
 
-    # ¡LA CORRECCIÓN ESTÁ AQUÍ! Usamos la misma lógica del Dashboard.
     active_sessions = Attendance.objects.filter(member__gym=current_gym, check_in_time__lte=now, check_out_time__gte=now)
     active_sessions_dict = {session.member_id: session.id for session in active_sessions}
     
@@ -221,29 +219,53 @@ def payment_view(request, member_id=None):
         current_gym = request.user.profile.gym
     except (AttributeError, TypeError):
         return redirect('dashboard')
+    
     if request.method == 'POST' and member_id:
         member = get_object_or_404(Member, pk=member_id, gym=current_gym)
         form = PaymentForm(request.POST, gym=current_gym)
         if form.is_valid():
             payment_type = form.cleaned_data['payment_type']
             payment_date_obj = form.cleaned_data['payment_date']
+            
             now = datetime.now()
             if payment_date_obj == date.today():
                 payment_datetime = now
             else:
                 payment_datetime = datetime.combine(payment_date_obj, time(12, 0))
-            Payment.objects.create(member=member, payment_type=payment_type, amount=payment_type.price, payment_date=payment_datetime)
-            if payment_type.name.lower() == 'pago diario' and payment_date_obj == date.today():
+
+            Payment.objects.create(
+                member=member,
+                payment_type=payment_type,
+                amount=payment_type.price,
+                payment_date=payment_datetime
+            )
+            
+            # --- ¡LÓGICA CORREGIDA Y ROBUSTA! ---
+            # Comprobamos por la duración en días, no por el nombre.
+            if payment_type.duration_days == 1 and payment_date_obj == date.today():
+                # Evitar doble check-in si ya tiene una sesión activa
                 if not Attendance.objects.filter(member=member, check_in_time__lte=now, check_out_time__gte=now).exists():
                     auto_check_out_time = now + timedelta(hours=2)
-                    Attendance.objects.create(member=member, check_in_time=now, check_out_time=auto_check_out_time, is_manual_checkout=False)
+                    Attendance.objects.create(
+                        member=member,
+                        check_in_time=now,
+                        check_out_time=auto_check_out_time,
+                        is_manual_checkout=False
+                    )
+
         return redirect('payments')
+
     search_query = request.GET.get('q', '')
     members = Member.objects.filter(gym=current_gym).order_by('name')
     if search_query:
         members = members.filter(Q(name__icontains=search_query) | Q(lastname__icontains=search_query))
+    
     payment_form = PaymentForm(gym=current_gym)
-    context = {'members': members, 'search_query': search_query, 'payment_form': payment_form}
+    context = {
+        'members': members,
+        'search_query': search_query,
+        'payment_form': payment_form,
+    }
     return render(request, 'members/payments.html', context)
 
 class PaymentUpdateView(LoginRequiredMixin, MemberOwnerMixin, UpdateView):

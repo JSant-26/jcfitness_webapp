@@ -1,0 +1,33 @@
+<!-- templates/reports/reports_base.html -->
+{% extends "layouts/base.html" %}
+
+{% block title %}
+    Métricas y Estadísticas
+{% endblock %}
+
+{% block content %}
+    <div class="top-bar">
+        <h1>Métricas y Estadísticas</h1>
+        <form id="period-form" method="GET" class="date-selector-form">
+            <label for="period-selector">Mostrar período:</label>
+            <select name="period" id="period-selector" onchange="document.getElementById('period-form').submit()">
+                <option value="7" {% if period == '7' %}selected{% endif %}>Últimos 7 días</option>
+                <option value="15" {% if period == '15' %}selected{% endif %}>Últimos 15 días</option>
+                <option value="30" {% if period == '30' %}selected{% endif %}>Últimos 30 días</option>
+            </select>
+        </form>
+    </div>
+
+    <div class="sub-nav">
+        <a href="{% url 'reports-attendance' %}?period={{ period }}" class="{% if 'reports-attendance' in request.resolver_match.url_name %}active{% endif %}">Asistencias</a>
+        <a href="{% url 'reports-finances' %}?period={{ period }}" class="{% if 'reports-finances' in request.resolver_match.url_name %}active{% endif %}">Finanzas</a>
+        <a href="#" class="disabled">Gastos</a>
+        <a href="#" class="disabled">Membresías</a>
+    </div>
+
+    <div class="stats-content" style="margin-top: 2rem;">
+        {% block reports_content %}
+        <!-- El contenido específico de cada sub-pestaña (gráficos y tablas) irá aquí -->
+        {% endblock %}
+    </div>
+{% endblock %}

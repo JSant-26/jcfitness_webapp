@@ -58,3 +58,17 @@ class Expense(models.Model):
 
     def __str__(self):
         return f"Gasto de {self.expense_type.name}: {self.amount}"
+
+# --- ¡NUEVO MODELO PARA ESTADÍSTICAS DIARIAS! ---
+class DailySummary(models.Model):
+    gym = models.ForeignKey(Gym, on_delete=models.CASCADE, related_name="daily_summaries")
+    date = models.DateField("Fecha")
+    total_earnings = models.DecimalField("Ingresos Totales", max_digits=12, decimal_places=2, default=0)
+    total_expenses = models.DecimalField("Gastos Totales", max_digits=12, decimal_places=2, default=0)
+    net_earnings = models.DecimalField("Ganancias Netas", max_digits=12, decimal_places=2, default=0)
+
+    class Meta:
+        verbose_name = "Resumen Diario"
+        verbose_name_plural = "Resúmenes Diarios"
+        unique_together = ('gym', 'date') # Solo un resumen por día y por gym
+        ordering = ['-date']

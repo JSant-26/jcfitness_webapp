@@ -12,6 +12,7 @@ from decimal import Decimal
 from .models import Trainer, TrainerPayment, ExpenseType, Expense
 from .forms import TrainerForm, TrainerPaymentForm, ExpenseTypeForm, ExpenseForm
 from members.models import Payment
+from finances.models import Expense, TrainerPayment, DailySummary
 
 class TrainerOwnerMixin(UserPassesTestMixin):
     def test_func(self):

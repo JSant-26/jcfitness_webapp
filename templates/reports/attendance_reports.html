@@ -1,0 +1,43 @@
+<!-- templates/reports/attendance_reports.html -->
+{% extends "reports/reports_base.html" %} {% block reports_content %}
+<div class="dashboard-grid" style="grid-template-columns: 1fr">
+  <div class="panel">
+    <h2>Tendencia de Asistencias</h2>
+    <div style="position: relative; height: 300px">
+      <canvas
+        id="attendanceTrendChart"
+        data-labels="{{ trend_labels|safe }}"
+        data-data="{{ trend_data|safe }}"
+      >
+      </canvas>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Top Miembros con Más Asistencias (en el período)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Miembro</th>
+          <th style="text-align: right">N° de Asistencias</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for member in top_members %}
+        <tr>
+          <td>
+            {{ member.member__name }} {{ member.member__lastname|default:"" }}
+          </td>
+          <td style="text-align: right">{{ member.attendance_count }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="2" style="text-align: center">
+            No hay datos de asistencia en este período.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

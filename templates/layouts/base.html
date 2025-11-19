@@ -6,6 +6,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{% block title %}JCFitness{% endblock %}</title>
+    <!-- Librería de Gráficos -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Nuestro CSS -->
     <link rel="stylesheet" href="{% static 'css/styles.css' %}" />
   </head>
   <body>
@@ -33,15 +36,11 @@
             class="nav-link {% if 'attendance' in request.resolver_match.url_name %}active{% endif %}"
             >Asistencias</a
           >
-          <!-- ¡ENLACES HABILITADOS! -->
           <a
             href="{% url 'payments' %}"
             class="nav-link {% if request.resolver_match.url_name == 'payments' %}active{% endif %}"
             >Pagos</a
           >
-
-          <!-- ¡AQUÍ ESTÁ LA CORRECCIÓN! -->
-          <!-- El enlace ahora apunta a 'memberships-active', que es la ruta correcta -->
           <a
             href="{% url 'memberships-active' %}"
             class="nav-link {% if 'memberships' in request.resolver_match.url_name %}active{% endif %}"
@@ -52,19 +51,20 @@
             class="nav-link {% if 'trainer' in request.resolver_match.url_name %}active{% endif %}"
             >Entrenadores</a
           >
-
-          <!-- ¡ENLACE HABILITADO! -->
           <a
             href="{% url 'expense-list' %}"
             class="nav-link {% if 'expense' in request.resolver_match.url_name %}active{% endif %}"
             >Gastos</a
           >
-
-          <!-- ¡ENLACE HABILITADO! -->
           <a
             href="{% url 'daily-earnings' %}"
             class="nav-link {% if 'earnings' in request.resolver_match.url_name %}active{% endif %}"
             >Ganancias</a
+          >
+          <a
+            href="{% url 'reports-attendance' %}"
+            class="nav-link {% if 'reports' in request.resolver_match.url_name %}active{% endif %}"
+            >Estadísticas</a
           >
         </nav>
         <div class="sidebar-footer">
@@ -74,7 +74,11 @@
           <a href="{% url 'logout' %}" class="logout-link">Cerrar Sesión</a>
         </div>
       </aside>
+
       <main class="main-content">{% block content %}{% endblock %}</main>
     </div>
+
+    <!-- ¡CARGAMOS NUESTRO JAVASCRIPT EXTERNO AL FINAL DEL BODY! -->
+    <script src="{% static 'js/reports.js' %}"></script>
   </body>
 </html>

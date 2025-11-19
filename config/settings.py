@@ -20,9 +20,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'finances',  # <-- MOVIMOS ESTA APP AQUÍ
+    'finances',
     'accounts',
     'members',
+    'reports',
 ]
 
 MIDDLEWARE = [

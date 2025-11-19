@@ -1,0 +1,58 @@
+<!-- templates/reports/finance_reports.html -->
+{% extends "reports/reports_base.html" %} {% block reports_content %}
+<div class="dashboard-grid" style="grid-template-columns: 1fr 1fr; gap: 2rem">
+  <div class="panel">
+    <h2>Ingresos Mensuales Recientes</h2>
+    <div style="position: relative; height: 300px">
+      <canvas
+        id="monthlyEarningsChart"
+        data-labels="{{ monthly_labels|safe }}"
+        data-data="{{ monthly_data|safe }}"
+      >
+      </canvas>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Tendencia de Ganancias vs Gastos</h2>
+    <div style="position: relative; height: 300px">
+      <canvas
+        id="financialTrendChart"
+        data-labels="{{ trend_labels|safe }}"
+        data-earnings="{{ earnings_data|safe }}"
+        data-expenses="{{ expenses_data|safe }}"
+      >
+      </canvas>
+    </div>
+  </div>
+</div>
+
+<div class="panel" style="margin-top: 2rem">
+  <h2>Detalle de Pagos en el Período</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Fecha</th>
+        <th>Miembro</th>
+        <th style="text-align: right">Monto</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for payment in payments_in_period %}
+      <tr>
+        <td>{{ payment.payment_date|date:"d M, Y" }}</td>
+        <td>
+          {{ payment.member.name }} {{ payment.member.lastname|default:"" }}
+        </td>
+        <td style="text-align: right">${{ payment.amount|floatformat:0 }}</td>
+      </tr>
+      {% empty %}
+      <tr>
+        <td colspan="3" style="text-align: center">
+          No hay pagos en este período.
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}
