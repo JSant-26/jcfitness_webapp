@@ -1,49 +1,15 @@
-<!-- members/templates/members/member_form.html -->
-<!DOCTYPE html>
-<html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <title>{{ title }}</title>
-    <style>
-      body {
-        font-family: sans-serif;
-        padding: 2rem;
-        color: #333;
-      }
-      form {
-        max-width: 500px;
-        margin: 2rem auto;
-        padding: 2rem;
-        background: #f9f9f9;
-        border-radius: 8px;
-      }
-      form p {
-        display: grid;
-        grid-template-columns: 1fr 2fr;
-        gap: 1rem;
-        align-items: center;
-      }
-      button {
-        padding: 0.75rem;
-        background-color: #007bff;
-        color: white;
-        border: none;
-        border-radius: 4px;
-        cursor: pointer;
-      }
-      a {
-        color: #007bff;
-      }
-    </style>
-  </head>
-  <body>
-    <h1>{{ title }}</h1>
-    <form method="post">
-      {% csrf_token %} {{ form.as_p }}
-      <button type="submit">Guardar Cambios</button>
-    </form>
-    <p style="text-align: center">
-      <a href="{% url 'member-list' %}">&larr; Volver a la lista sin guardar</a>
-    </p>
-  </body>
-</html>
+<!-- templates/members/member_form.html -->
+{% extends "layouts/base.html" %} {% block title %} {{ title }} {% endblock %}
+{% block content %}
+<!-- ¡NUEVO CONTENEDOR! -->
+<div class="form-container">
+  <h1>{{ title }}</h1>
+  <form method="post">
+    {% csrf_token %} {{ form.as_p }}
+    <button type="submit" class="button-primary">Guardar Cambios</button>
+  </form>
+  <p style="text-align: center; margin-top: 2rem">
+    <a href="{% url 'member-list' %}">&larr; Volver a la lista sin guardar</a>
+  </p>
+</div>
+{% endblock %}

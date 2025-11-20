@@ -6,7 +6,13 @@ from django.db.models import Count, Sum
 from django.db import connection
 from datetime import date, timedelta
 from decimal import Decimal
+from collections import Counter # ¡Nueva importación para contar fácilmente!
+
+# Importamos los modelos que necesitamos de las otras apps
 from members.models import Attendance, Payment
+from finances.models import Expense, TrainerPayment
+# ¡Importamos la función de cálculo de membresías que ya tenemos!
+from members.views import _calculate_memberships
 
 @login_required
 def attendance_reports_view(request):
@@ -92,3 +98,73 @@ def finance_reports_view(request):
         'monthly_data': monthly_data,
     }
     return render(request, 'reports/finance_reports.html', context)
+
+@login_required
+def expense_reports_view(request):
+    try:
+        current_gym = request.user.profile.gym
+    except (AttributeError, TypeError):
+        return redirect('dashboard')
+    try:
+        period_days = int(request.GET.get('period', 30))
+    except ValueError:
+        period_days = 30
+    end_date = date.today()
+    start_date = end_date - timedelta(days=period_days - 1)
+    manual_expenses = Expense.objects.filter(
+        gym=current_gym,
+        expense_date__range=[start_date, end_date]
+    ).values('expense_type__name').annotate(total=Sum('amount'))
+    trainer_payments_total = TrainerPayment.objects.filter(
+        trainer__gym=current_gym,
+        payment_date__range=[start_date, end_date]
+    ).aggregate(total=Sum('amount'))['total'] or 0
+    summary_data = list(manual_expenses)
+    if trainer_payments_total > 0:
+        summary_data.append({
+            'expense_type__name': 'Pagos a Entrenadores',
+            'total': trainer_payments_total
+        })
+    chart_labels = [item['expense_type__name'] for item in summary_data]
+    chart_data = [float(item['total']) for item in summary_data]
+    context = {
+        'period': str(period_days),
+        'summary_data': summary_data,
+        'chart_labels': chart_labels,
+        'chart_data': chart_data,
+    }
+    return render(request, 'reports/expense_reports.html', context)
+
+# --- ¡NUEVA VISTA PARA ESTADÍSTICAS DE MEMBRESÍAS! ---
+@login_required
+def membership_reports_view(request):
+    try:
+        current_gym = request.user.profile.gym
+    except (AttributeError, TypeError):
+        return redirect('dashboard')
+    
+    # Reutilizamos nuestra función de cálculo, no reinventamos la rueda
+    all_memberships = _calculate_memberships(current_gym)
+    
+    # Filtramos solo las que están activas
+    active_memberships = [m for m in all_memberships if m['days_left'] >= 0]
+
+    # Contamos cuántas hay de cada tipo
+    # Counter({'Mensual': 5, 'Semanal': 2})
+    type_counts = Counter(m['last_payment_type'] for m in active_memberships)
+
+    # Preparamos los datos para la tabla y el gráfico
+    summary_data = [{'type': name, 'count': count} for name, count in type_counts.items()]
+    chart_labels = [item['type'] for item in summary_data]
+    chart_data = [item['count'] for item in summary_data]
+
+    # El período no aplica aquí, pero lo pasamos para que la plantilla base no falle
+    period_days = int(request.GET.get('period', 7))
+
+    context = {
+        'period': str(period_days),
+        'summary_data': summary_data,
+        'chart_labels': chart_labels,
+        'chart_data': chart_data,
+    }
+    return render(request, 'reports/membership_reports.html', context)

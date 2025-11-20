@@ -33,4 +33,7 @@ urlpatterns = [
     path('payment-types/', views.payment_type_list_view, name='payment-type-list'),
     path('payment-types/<int:pk>/update/', views.PaymentTypeUpdateView.as_view(), name='payment-type-update'),
     path('payment-types/<int:pk>/delete/', views.PaymentTypeDeleteView.as_view(), name='payment-type-delete'),
+
+    # ¡NUEVA RUTA PARA CONFIGURACIÓN!
+    path('settings/', views.settings_view, name='settings'),
 ]

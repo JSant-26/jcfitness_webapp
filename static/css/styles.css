@@ -1,7 +1,7 @@
 /* static/css/styles.css */
 :root {
   --primary-color: #007bff;
-  --secondary-color: #6c757d; /* ¡Nuevo color! */
+  --secondary-color: #6c757d;
   --sidebar-bg: #e8eff6;
   --sidebar-border: #dce5ee;
   --sidebar-hover: #d8e2ec;
@@ -13,12 +13,24 @@
   --success-color: #28a745;
 }
 
+/* --- ESTILOS PARA EL MODO OSCURO --- */
+body.dark-mode {
+  --sidebar-bg: #2c3e50;
+  --sidebar-border: #34495e;
+  --sidebar-hover: #4a6fa5;
+  --main-bg: #222f3e;
+  --text-color: #ecf0f1;
+  --white: #34495e;
+  --danger-color: #e74c3c;
+}
+
 body {
   margin: 0;
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
   background-color: var(--main-bg);
   color: var(--text-color);
+  transition: background-color 0.3s, color 0.3s;
 }
 
 .app-container {
@@ -34,24 +46,21 @@ body {
   flex-direction: column;
   border-right: 1px solid var(--sidebar-border);
   flex-shrink: 0;
+  transition: background-color 0.3s, border-color 0.3s;
 }
-
 .sidebar-header {
   padding: 1.5rem;
   text-align: center;
   border-bottom: 1px solid var(--sidebar-border);
 }
-
 .sidebar-header h2 {
   margin: 0;
   color: var(--primary-color);
   font-size: 1.5rem;
 }
-
 .sidebar-nav {
   flex-grow: 1;
 }
-
 .nav-link {
   display: block;
   padding: 1rem 1.5rem;
@@ -60,24 +69,20 @@ body {
   border-bottom: 1px solid var(--sidebar-border);
   transition: background-color 0.2s ease-in-out;
 }
-
 .nav-link:hover {
   background-color: var(--sidebar-hover);
 }
-
 .nav-link.active {
   background: linear-gradient(90deg, #2a9dff, #007bff);
-  color: var(--white);
+  color: #fff;
   font-weight: bold;
   border-left: 5px solid #0056b3;
 }
-
 .nav-link.disabled {
   color: #aaa;
   pointer-events: none;
-  background-color: #f0f0f0;
+  background-color: rgba(0, 0, 0, 0.1);
 }
-
 .sidebar-footer {
   padding: 1.5rem;
   border-top: 1px solid var(--sidebar-border);
@@ -85,11 +90,39 @@ body {
   text-align: center;
 }
 
-.logout-link {
+/* --- ¡MEJORAS EN EL FOOTER DEL SIDEBAR! --- */
+.sidebar-footer span {
   display: block;
-  margin-top: 0.5rem;
-  color: var(--danger-color);
+  margin-bottom: 1rem;
 }
+.sidebar-footer .footer-links {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+.sidebar-footer .footer-links a {
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+.sidebar-footer .settings-link {
+  color: var(--secondary-color);
+  border: 1px solid var(--secondary-color);
+}
+.sidebar-footer .settings-link:hover {
+  background-color: var(--secondary-color);
+  color: #fff;
+}
+.sidebar-footer .logout-link {
+  color: var(--danger-color);
+  border: 1px solid var(--danger-color);
+}
+.sidebar-footer .logout-link:hover {
+  background-color: var(--danger-color);
+  color: #fff;
+}
+/* ------------------------------------------- */
 
 /* Main Content */
 .main-content {
@@ -97,8 +130,6 @@ body {
   padding: 2rem;
   overflow-x: auto;
 }
-
-/* --- ¡NUEVOS ESTILOS! --- */
 .top-bar {
   display: flex;
   justify-content: space-between;
@@ -107,26 +138,21 @@ body {
   padding-bottom: 1.5rem;
   border-bottom: 1px solid var(--sidebar-border);
 }
-
 .date-selector-form {
   display: flex;
   align-items: center;
-  gap: 10px; /* Espacio entre los elementos */
+  gap: 10px;
 }
-
 .container {
   display: grid;
 }
-
 .panel {
   background: var(--white);
   padding: 1.5rem;
   border-radius: 8px;
   box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s;
 }
-/* ------------------------ */
-
-/* --- Estilos para Componentes Específicos --- */
 
 /* Tablas */
 table {
@@ -143,13 +169,13 @@ td {
   text-align: left;
 }
 th {
-  background-color: #f2f2f2;
+  background-color: var(--sidebar-bg);
 }
 tr:nth-child(even) {
   background-color: var(--main-bg);
 }
 tfoot {
-  background-color: #f2f2f2;
+  background-color: var(--sidebar-bg);
   font-weight: bold;
 }
 
@@ -167,21 +193,44 @@ tfoot {
   color: var(--success-color);
 }
 
-/* Formularios */
-form {
-  max-width: 100%; /* Permitimos que los forms ocupen todo el espacio de su contenedor */
+/* --- ¡MEJORAS EN LOS FORMULARIOS! --- */
+.form-container {
+  max-width: 600px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: var(--white);
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
 }
+.form-container form p {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+.form-container form label {
+  font-weight: bold;
+  text-align: right;
+}
+/* ------------------------------------ */
 
+form {
+  max-width: 100%;
+}
 input[type="text"],
 input[type="date"],
 input[type="number"],
-select {
+select,
+input[type="email"] {
   padding: 8px;
   margin-right: 10px;
   border: 1px solid #ccc;
   border-radius: 4px;
+  background-color: var(--white);
+  color: var(--text-color);
+  width: 90%;
 }
-
 button,
 .button {
   padding: 10px 15px;
@@ -189,7 +238,7 @@ button,
   border-radius: 5px;
   cursor: pointer;
   text-decoration: none;
-  color: var(--white);
+  color: #fff;
   font-weight: bold;
 }
 button[type="submit"],
@@ -201,7 +250,7 @@ button[type="submit"],
 }
 .button-secondary {
   background-color: var(--secondary-color);
-} /* ¡Nuevo estilo! */
+}
 
 /* Enlaces de Acciones */
 .action-links a {
@@ -216,24 +265,29 @@ button[type="submit"],
   color: var(--danger-color);
 }
 
-/* Dashboard Cards */
+/* Dashboard Cards y Modal */
+.card,
+.modal-content {
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: 8px;
+  text-align: center;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  transition: background-color 0.3s;
+}
 .dashboard-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
   gap: 1.5rem;
   margin-top: 2rem;
 }
-.card {
-  background: var(--white);
-  padding: 1.5rem;
-  border-radius: 8px;
-  text-align: center;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-}
 .card h3 {
   margin: 0 0 1rem 0;
   font-size: 1rem;
   color: #555;
+}
+body.dark-mode .card h3 {
+  color: #ccc;
 }
 .card .value {
   font-size: 2.5rem;
@@ -241,8 +295,6 @@ button[type="submit"],
   color: var(--primary-color);
   margin: 0;
 }
-
-/* Modal */
 .modal {
   display: none;
   position: fixed;
@@ -256,13 +308,7 @@ button[type="submit"],
   animation: fadeIn 0.3s;
 }
 .modal-content {
-  background-color: #fefefe;
   margin: 10% auto;
-  padding: 20px;
-  border: 1px solid #888;
-  width: 80%;
-  max-width: 500px;
-  border-radius: 8px;
   position: relative;
   animation: slideIn 0.3s;
 }
@@ -275,7 +321,7 @@ button[type="submit"],
 }
 .close-btn:hover,
 .close-btn:focus {
-  color: black;
+  color: var(--text-color);
   text-decoration: none;
 }
 @keyframes fadeIn {
@@ -296,3 +342,78 @@ button[type="submit"],
     opacity: 1;
   }
 }
+
+/* Switch de Modo Oscuro */
+.setting-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--sidebar-border);
+}
+.switch {
+  position: relative;
+  display: inline-block;
+  width: 60px;
+  height: 34px;
+}
+.switch input {
+  opacity: 0;
+  width: 0;
+  height: 0;
+}
+.slider {
+  position: absolute;
+  cursor: pointer;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #ccc;
+  transition: 0.4s;
+}
+.slider:before {
+  position: absolute;
+  content: "";
+  height: 26px;
+  width: 26px;
+  left: 4px;
+  bottom: 4px;
+  background-color: white;
+  transition: 0.4s;
+}
+input:checked + .slider {
+  background-color: var(--primary-color);
+}
+input:focus + .slider {
+  box-shadow: 0 0 1px var(--primary-color);
+}
+input:checked + .slider:before {
+  transform: translateX(26px);
+}
+.slider.round {
+  border-radius: 34px;
+}
+.slider.round:before {
+  border-radius: 50%;
+}
+
+/* --- ¡MEJORAS EN SUB-PESTAÑAS! --- */
+.sub-nav {
+  border-bottom: 2px solid var(--sidebar-border);
+  margin-bottom: 20px;
+}
+.sub-nav a {
+  display: inline-block;
+  padding: 10px 15px;
+  text-decoration: none;
+  color: var(--secondary-color);
+  font-weight: bold;
+  margin-bottom: -2px; /* Para que el borde se alinee con la línea de abajo */
+  border-bottom: 2px solid transparent;
+}
+.sub-nav a.active {
+  border-bottom-color: var(--primary-color);
+  color: var(--primary-color);
+}
+/* ----------------------------------- */

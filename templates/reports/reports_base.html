@@ -1,5 +1,6 @@
 <!-- templates/reports/reports_base.html -->
 {% extends "layouts/base.html" %}
+{% load static %}
 
 {% block title %}
     Métricas y Estadísticas
@@ -8,7 +9,8 @@
 {% block content %}
     <div class="top-bar">
         <h1>Métricas y Estadísticas</h1>
-        <form id="period-form" method="GET" class="date-selector-form">
+        <!-- El selector de período no aplica a membresías, lo ocultaremos con CSS si es necesario -->
+        <form id="period-form" method="GET" class="date-selector-form" {% if 'reports-memberships' in request.resolver_match.url_name %}style="visibility: hidden;"{% endif %}>
             <label for="period-selector">Mostrar período:</label>
             <select name="period" id="period-selector" onchange="document.getElementById('period-form').submit()">
                 <option value="7" {% if period == '7' %}selected{% endif %}>Últimos 7 días</option>
@@ -21,8 +23,9 @@
     <div class="sub-nav">
         <a href="{% url 'reports-attendance' %}?period={{ period }}" class="{% if 'reports-attendance' in request.resolver_match.url_name %}active{% endif %}">Asistencias</a>
         <a href="{% url 'reports-finances' %}?period={{ period }}" class="{% if 'reports-finances' in request.resolver_match.url_name %}active{% endif %}">Finanzas</a>
-        <a href="#" class="disabled">Gastos</a>
-        <a href="#" class="disabled">Membresías</a>
+        <a href="{% url 'reports-expenses' %}?period={{ period }}" class="{% if 'reports-expenses' in request.resolver_match.url_name %}active{% endif %}">Gastos</a>
+        <!-- ¡ENLACE HABILITADO! -->
+        <a href="{% url 'reports-memberships' %}" class="{% if 'reports-memberships' in request.resolver_match.url_name %}active{% endif %}">Membresías</a>
     </div>
 
     <div class="stats-content" style="margin-top: 2rem;">

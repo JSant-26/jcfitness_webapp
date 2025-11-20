@@ -51,6 +51,7 @@ def dashboard_view(request):
     }
     return render(request, 'members/dashboard.html', context)
 
+# ... (El resto de vistas NO cambian hasta el final)
 @login_required
 def member_list_view(request):
     search_query = request.GET.get('q', '')
@@ -246,13 +247,7 @@ def payment_view(request, member_id=None):
                 # Evitar doble check-in si ya tiene una sesión activa
                 if not Attendance.objects.filter(member=member, check_in_time__lte=now, check_out_time__gte=now).exists():
                     auto_check_out_time = now + timedelta(hours=2)
-                    Attendance.objects.create(
-                        member=member,
-                        check_in_time=now,
-                        check_out_time=auto_check_out_time,
-                        is_manual_checkout=False
-                    )
-
+                    Attendance.objects.create(member=member, check_in_time=now, check_out_time=auto_check_out_time, is_manual_checkout=False)
         return redirect('payments')
 
     search_query = request.GET.get('q', '')
@@ -261,16 +256,12 @@ def payment_view(request, member_id=None):
         members = members.filter(Q(name__icontains=search_query) | Q(lastname__icontains=search_query))
     
     payment_form = PaymentForm(gym=current_gym)
-    context = {
-        'members': members,
-        'search_query': search_query,
-        'payment_form': payment_form,
-    }
+    context = {'members': members, 'search_query': search_query, 'payment_form': payment_form}
     return render(request, 'members/payments.html', context)
 
 class PaymentUpdateView(LoginRequiredMixin, MemberOwnerMixin, UpdateView):
     model = Payment
-    form_class = PaymentUpdateForm # ¡Usamos nuestro nuevo ModelForm!
+    form_class = PaymentUpdateForm
     template_name = 'members/payment_form.html'
     success_url = reverse_lazy('memberships-history')
 
@@ -331,3 +322,9 @@ class PaymentTypeDeleteView(LoginRequiredMixin, MemberOwnerMixin, DeleteView):
     model = PaymentType
     template_name = 'members/payment_type_confirm_delete.html'
     success_url = reverse_lazy('payment-type-list')
+
+# --- ¡NUEVA VISTA PARA CONFIGURACIÓN! ---
+@login_required
+def settings_view(request):
+    # Por ahora, solo renderiza la plantilla. La lógica la añadiremos con JS.
+    return render(request, 'members/settings.html')

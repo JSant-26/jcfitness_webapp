@@ -1,0 +1,43 @@
+<!-- templates/reports/membership_reports.html -->
+{% extends "reports/reports_base.html" %} {% block reports_content %}
+<div class="dashboard-grid" style="grid-template-columns: 1fr">
+  <div class="panel">
+    <h2>Distribución de Tipos de Membresía (Activas)</h2>
+    <div
+      style="position: relative; height: 300px; max-width: 400px; margin: auto"
+    >
+      <canvas
+        id="membershipDistributionChart"
+        data-labels="{{ chart_labels|safe }}"
+        data-data="{{ chart_data|safe }}"
+      >
+      </canvas>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Distribución de Membresías Activas</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Tipo</th>
+          <th style="text-align: right">Cantidad</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in summary_data %}
+        <tr>
+          <td>{{ item.type }}</td>
+          <td style="text-align: right">{{ item.count }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="2" style="text-align: center">
+            No hay membresías activas para mostrar.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}

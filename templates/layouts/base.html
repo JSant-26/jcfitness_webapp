@@ -71,14 +71,38 @@
           <span
             >Bienvenido, {{ user.get_full_name|default:user.username }}</span
           >
-          <a href="{% url 'logout' %}" class="logout-link">Cerrar Sesión</a>
+          <div class="footer-links">
+            <a href="{% url 'settings' %}" class="settings-link">Config.</a>
+            <a href="{% url 'logout' %}" class="logout-link">Salir</a>
+          </div>
         </div>
       </aside>
 
       <main class="main-content">{% block content %}{% endblock %}</main>
     </div>
-
-    <!-- ¡CARGAMOS NUESTRO JAVASCRIPT EXTERNO AL FINAL DEL BODY! -->
+    <script>
+      // ... (el script del modo oscuro no cambia) ...
+      const themeSwitch = document.getElementById("dark-mode-switch");
+      const currentTheme = localStorage.getItem("theme");
+      function applyTheme(theme) {
+        if (theme === "dark") {
+          document.body.classList.add("dark-mode");
+          if (themeSwitch) themeSwitch.checked = true;
+        } else {
+          document.body.classList.remove("dark-mode");
+          if (themeSwitch) themeSwitch.checked = false;
+        }
+      }
+      applyTheme(currentTheme);
+      if (themeSwitch) {
+        themeSwitch.addEventListener("change", function () {
+          let theme = this.checked ? "dark" : "light";
+          localStorage.setItem("theme", theme);
+          applyTheme(theme);
+        });
+      }
+    </script>
+    <!-- nuestro script para los gráficos -->
     <script src="{% static 'js/reports.js' %}"></script>
   </body>
 </html>

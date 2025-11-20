@@ -1,0 +1,43 @@
+<!-- templates/reports/expense_reports.html -->
+{% extends "reports/reports_base.html" %} {% block reports_content %}
+<div class="dashboard-grid" style="grid-template-columns: 1fr">
+  <div class="panel">
+    <h2>Distribución de Gastos por Categoría</h2>
+    <div
+      style="position: relative; height: 300px; max-width: 400px; margin: auto"
+    >
+      <canvas
+        id="expenseDistributionChart"
+        data-labels="{{ chart_labels|safe }}"
+        data-data="{{ chart_data|safe }}"
+      >
+      </canvas>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Resumen de Gastos por Categoría</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Categoría</th>
+          <th style="text-align: right">Total</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for item in summary_data %}
+        <tr>
+          <td>{{ item.expense_type__name }}</td>
+          <td style="text-align: right">${{ item.total|floatformat:0 }}</td>
+        </tr>
+        {% empty %}
+        <tr>
+          <td colspan="2" style="text-align: center">
+            No hay gastos registrados en este período.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
