@@ -11,6 +11,7 @@
   --danger-color: #dc3545;
   --warning-color: #ffc107;
   --success-color: #28a745;
+  --gray-color: #6c757d;
 }
 
 /* --- ESTILOS PARA EL MODO OSCURO --- */
@@ -22,6 +23,7 @@ body.dark-mode {
   --text-color: #ecf0f1;
   --white: #34495e;
   --danger-color: #e74c3c;
+  --gray-color: #99aab5;
 }
 
 body {
@@ -89,8 +91,6 @@ body {
   font-size: 0.9em;
   text-align: center;
 }
-
-/* --- ¡MEJORAS EN EL FOOTER DEL SIDEBAR! --- */
 .sidebar-footer span {
   display: block;
   margin-bottom: 1rem;
@@ -122,7 +122,6 @@ body {
   background-color: var(--danger-color);
   color: #fff;
 }
-/* ------------------------------------------- */
 
 /* Main Content */
 .main-content {
@@ -143,8 +142,23 @@ body {
   align-items: center;
   gap: 10px;
 }
-.container {
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+/* Clases de utilidad */
+.container-grid-2 {
   display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem;
+}
+.text-center {
+  text-align: center;
+}
+.text-right {
+  text-align: right;
 }
 .panel {
   background: var(--white);
@@ -179,7 +193,7 @@ tfoot {
   font-weight: bold;
 }
 
-/* Estado de Membresía */
+/* Estados (Activo, Vencido, etc.) */
 .days-left {
   font-weight: bold;
 }
@@ -191,9 +205,13 @@ tfoot {
 }
 .status-active {
   color: var(--success-color);
+  font-weight: bold;
+}
+.status-out {
+  color: var(--gray-color);
 }
 
-/* --- ¡MEJORAS EN LOS FORMULARIOS! --- */
+/* Formularios */
 .form-container {
   max-width: 600px;
   margin: 2rem auto;
@@ -213,11 +231,15 @@ tfoot {
   font-weight: bold;
   text-align: right;
 }
-/* ------------------------------------ */
-
+.form-in-table {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
 form {
   max-width: 100%;
 }
+
 input[type="text"],
 input[type="date"],
 input[type="number"],
@@ -229,7 +251,7 @@ input[type="email"] {
   border-radius: 4px;
   background-color: var(--white);
   color: var(--text-color);
-  width: 90%;
+  width: auto;
 }
 button,
 .button {
@@ -249,7 +271,11 @@ button[type="submit"],
   background-color: var(--success-color);
 }
 .button-secondary {
-  background-color: var(--secondary-color);
+  background-color: var(--warning-color);
+  color: #212529;
+}
+body.dark-mode .button-secondary {
+  color: #212529;
 }
 
 /* Enlaces de Acciones */
@@ -398,10 +424,10 @@ input:checked + .slider:before {
   border-radius: 50%;
 }
 
-/* --- ¡MEJORAS EN SUB-PESTAÑAS! --- */
+/* Sub-navegación (Sub-pestañas) */
 .sub-nav {
   border-bottom: 2px solid var(--sidebar-border);
-  margin-bottom: 20px;
+  margin-bottom: -2px;
 }
 .sub-nav a {
   display: inline-block;
@@ -409,11 +435,10 @@ input:checked + .slider:before {
   text-decoration: none;
   color: var(--secondary-color);
   font-weight: bold;
-  margin-bottom: -2px; /* Para que el borde se alinee con la línea de abajo */
+  margin-bottom: -2px;
   border-bottom: 2px solid transparent;
 }
 .sub-nav a.active {
   border-bottom-color: var(--primary-color);
   color: var(--primary-color);
 }
-/* ----------------------------------- */

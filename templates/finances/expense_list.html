@@ -28,9 +28,7 @@ Registro de Gastos
     >Gestionar Tipos de Gasto</a
   >
 </div>
-
-<div class="container" style="grid-template-columns: 1fr 2fr; gap: 2rem">
-  <!-- Panel para registrar gastos -->
+<div class="container-grid-2">
   <div class="panel">
     <h2>Registrar Gasto</h2>
     <form method="POST">
@@ -46,7 +44,7 @@ Registro de Gastos
       <thead>
         <tr>
           <th>Concepto</th>
-          <th style="text-align: right">Monto</th>
+          <th class="text-right">Monto</th>
           <th>Acciones</th>
           <!-- ¡NUEVA COLUMNA! -->
         </tr>
@@ -54,18 +52,15 @@ Registro de Gastos
       <tbody>
         <tr>
           <td>Pagos a Entrenadores</td>
-          <td style="text-align: right">
-            ${{ trainer_payment_total|floatformat:0 }}
-          </td>
+          <td class="text-right">${{ trainer_payment_total|floatformat:0 }}</td>
           <td>(Automático)</td>
           <!-- Celda vacía para alinear -->
         </tr>
         {% for expense in manual_expenses %}
         <tr>
           <td>{{ expense.expense_type.name }}</td>
-          <td style="text-align: right">${{ expense.amount|floatformat:0 }}</td>
+          <td class="text-right">${{ expense.amount|floatformat:0 }}</td>
           <td class="action-links">
-            <!-- ¡NUEVOS ENLACES! -->
             <a href="{% url 'expense-update' expense.pk %}" class="edit"
               >Editar</a
             >
@@ -79,9 +74,8 @@ Registro de Gastos
       <tfoot>
         <tr>
           <td>Total Gastos del Día</td>
-          <td style="text-align: right">${{ grand_total|floatformat:0 }}</td>
+          <td class="text-right">${{ grand_total|floatformat:0 }}</td>
           <td></td>
-          <!-- Celda vacía para alinear -->
         </tr>
       </tfoot>
     </table>

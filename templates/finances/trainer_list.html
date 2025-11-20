@@ -1,23 +1,20 @@
 <!-- templates/finances/trainer_list.html -->
-
-<!-- prettier-ignore -->
-{% extends "layouts/base.html" %} 
-{% block title %}
-Gestionar Entrenadores
-{%endblock %} 
-{% block content %}
+{% extends "layouts/base.html" %} {% block title %}Gestionar Entrenadores
+{%endblock %} {% block content %}
 <h1>Entrenadores</h1>
 <div class="sub-nav">
   <a href="{% url 'trainer-list' %}" class="active">Gestionar Entrenadores</a>
   <a href="{% url 'trainer-payment' %}">Pagos a Entrenadores</a>
 </div>
 
-<div class="container" style="grid-template-columns: 1fr 2fr; gap: 2rem">
+<div class="container-grid-2">
   <div class="panel">
     <h2>Añadir Nuevo Entrenador</h2>
     <form method="POST">
       {% csrf_token %} {{ form.as_p }}
-      <button type="submit" class="button-add">Guardar Entrenador</button>
+      <button type="submit" name="add_trainer" class="button-add">
+        Guardar Entrenador
+      </button>
     </form>
   </div>
   <div class="panel">
@@ -46,7 +43,7 @@ Gestionar Entrenadores
         </tr>
         {% empty %}
         <tr>
-          <td colspan="3" style="text-align: center">
+          <td colspan="3" class="text-center">
             No has registrado entrenadores.
           </td>
         </tr>
@@ -55,31 +52,4 @@ Gestionar Entrenadores
     </table>
   </div>
 </div>
-
-<style>
-  .container {
-    display: grid;
-  }
-  .panel {
-    background: #fff;
-    padding: 1.5rem;
-    border-radius: 8px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  }
-  .sub-nav {
-    border-bottom: 2px solid #ccc;
-    padding-bottom: 10px;
-    margin-bottom: 20px;
-  }
-  .sub-nav a {
-    padding: 10px 15px;
-    text-decoration: none;
-    color: #555;
-    font-weight: bold;
-  }
-  .sub-nav a.active {
-    border-bottom: 2px solid var(--primary-color);
-    color: var(--primary-color);
-  }
-</style>
 {% endblock %}

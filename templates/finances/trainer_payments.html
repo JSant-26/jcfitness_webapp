@@ -12,7 +12,7 @@ Pagos a Entrenadores
   <a href="{% url 'trainer-payment' %}" class="active">Pagos a Entrenadores</a>
 </div>
 
-<div class="container" style="grid-template-columns: 1fr 2fr; gap: 2rem">
+<div class="container-grid-2">
   <div class="panel">
     <h2>Registrar Pago a Entrenador</h2>
     <form method="POST">
@@ -27,7 +27,7 @@ Pagos a Entrenadores
         <tr>
           <th>Fecha</th>
           <th>Entrenador</th>
-          <th style="text-align: right">Monto</th>
+          <th class="text-right">Monto</th>
         </tr>
       </thead>
       <tbody>
@@ -37,44 +37,15 @@ Pagos a Entrenadores
           <td>
             {{ payment.trainer.name }} {{ payment.trainer.lastname|default:"" }}
           </td>
-          <td style="text-align: right">${{ payment.amount|floatformat:0 }}</td>
+          <td class="text-right">${{ payment.amount|floatformat:0 }}</td>
         </tr>
         {% empty %}
         <tr>
-          <td colspan="3" style="text-align: center">
-            No hay pagos recientes.
-          </td>
+          <td colspan="3" class="text-center">No hay pagos recientes.</td>
         </tr>
         {% endfor %}
       </tbody>
     </table>
   </div>
 </div>
-
-<style>
-  .container {
-    display: grid;
-  }
-  .panel {
-    background: #fff;
-    padding: 1.5rem;
-    border-radius: 8px;
-    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
-  }
-  .sub-nav {
-    border-bottom: 2px solid #ccc;
-    padding-bottom: 10px;
-    margin-bottom: 20px;
-  }
-  .sub-nav a {
-    padding: 10px 15px;
-    text-decoration: none;
-    color: #555;
-    font-weight: bold;
-  }
-  .sub-nav a.active {
-    border-bottom: 2px solid var(--primary-color);
-    color: var(--primary-color);
-  }
-</style>
 {% endblock %}

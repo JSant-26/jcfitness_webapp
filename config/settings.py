@@ -9,7 +9,7 @@ SECRET_KEY = config('SECRET_KEY')
 DEBUG = config('DEBUG', default=False, cast=bool)
 ALLOWED_HOSTS = []
 
-# --- ¡LA CORRECCIÓN ESTÁ AQUÍ! ---
+
 # Cambiamos el orden. Ponemos 'finances' ANTES que 'accounts'.
 # Esto asegura que Django conozca los modelos de 'finances'
 # antes de que 'accounts' intente importarlos.

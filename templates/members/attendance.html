@@ -3,13 +3,13 @@
 JCFitness{% endblock %} {% block content %}
 <h1>Control de Asistencia</h1>
 
-<div class="sub-nav">
-  <a href="{% url 'attendance' %}" class="active">Registro en Vivo</a>
-  <a href="{% url 'attendance-history' %}">Historial por Día</a>
-</div>
+<div class="top-bar">
+  <div class="sub-nav">
+    <a href="{% url 'attendance' %}" class="active">Registro en Vivo</a>
+    <a href="{% url 'attendance-history' %}">Historial por Día</a>
+  </div>
 
-<div style="margin: 1.5rem 0">
-  <form method="GET" action="{% url 'attendance' %}">
+  <form method="GET" action="{% url 'attendance' %}" class="search-form">
     <input
       type="text"
       name="q"
@@ -38,26 +38,27 @@ JCFitness{% endblock %} {% block content %}
       <td>{{ item.member.lastname|default:"" }}</td>
       <td>
         {% if item.is_checked_in %}
-        <span style="color: green; font-weight: bold">Dentro</span>
+        <span class="status-active">Dentro</span>
         {% else %}
         <span style="color: gray">Fuera</span>
+        <!-- Corregiré esto a una clase en el CSS -->
         {% endif %}
       </td>
       <td>
         {% if item.is_checked_in %}
-        <form method="POST" style="margin: 0">
+        <form method="POST" class="form-in-table">
           {% csrf_token %}
           <input
             type="hidden"
             name="check_out_attendance_id"
             value="{{ item.attendance_id }}"
           />
-          <button type="submit" style="background-color: #ffc107; color: black">
+          <button type="submit" class="button button-secondary">
             Registrar Salida
           </button>
         </form>
         {% else %}
-        <form method="POST" style="margin: 0">
+        <form method="POST" class="form-in-table">
           {% csrf_token %}
           <input
             type="hidden"
@@ -71,29 +72,11 @@ JCFitness{% endblock %} {% block content %}
     </tr>
     {% empty %}
     <tr>
-      <td colspan="5" style="text-align: center">
+      <td colspan="5" class="text-center">
         No hay miembros registrados en este gimnasio.
       </td>
     </tr>
     {% endfor %}
   </tbody>
 </table>
-
-<style>
-  .sub-nav {
-    border-bottom: 2px solid #ccc;
-    padding-bottom: 10px;
-    margin-bottom: 20px;
-  }
-  .sub-nav a {
-    padding: 10px 15px;
-    text-decoration: none;
-    color: #555;
-    font-weight: bold;
-  }
-  .sub-nav a.active {
-    border-bottom: 2px solid var(--primary-color);
-    color: var(--primary-color);
-  }
-</style>
 {% endblock %}
