@@ -14,8 +14,6 @@ urlpatterns = [
     # Rutas para Tipos de Gastos
     path('expenses/types/', views.expense_type_list_view, name='expense-type-list'),
     
-    # --- ¡LA CORRECCIÓN ESTÁ AQUÍ! ---
-    # Cambiamos 'as_s_view' por 'as_view'
     path('expenses/types/<int:pk>/update/', views.ExpenseTypeUpdateView.as_view(), name='expense-type-update'),
     
     path('expenses/types/<int:pk>/delete/', views.ExpenseTypeDeleteView.as_view(), name='expense-type-delete'),
@@ -23,7 +21,7 @@ urlpatterns = [
     # Ruta de Gastos
     path('expenses/', views.expense_list_view, name='expense-list'),
 
-    # ¡NUEVAS RUTAS PARA EDITAR Y ELIMINAR GASTOS!
+    # Ruta para actualizar y eliminar gastos
     path('expenses/<int:pk>/update/', views.ExpenseUpdateView.as_view(), name='expense-update'),
     path('expenses/<int:pk>/delete/', views.ExpenseDeleteView.as_view(), name='expense-delete'),
 

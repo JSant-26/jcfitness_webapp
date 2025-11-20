@@ -73,7 +73,13 @@
           >
           <div class="footer-links">
             <a href="{% url 'settings' %}" class="settings-link">Config.</a>
-            <a href="{% url 'logout' %}" class="logout-link">Salir</a>
+
+            <!-- ¡LA CORRECCIÓN ESTÁ AQUÍ! -->
+            <!-- Reemplazamos el <a> por un <form> que envía un POST -->
+            <form action="{% url 'logout' %}" method="post" class="logout-form">
+              {% csrf_token %}
+              <button type="submit" class="logout-button">Salir</button>
+            </form>
           </div>
         </div>
       </aside>
@@ -81,7 +87,7 @@
       <main class="main-content">{% block content %}{% endblock %}</main>
     </div>
     <script>
-      // ... (el script del modo oscuro no cambia) ...
+      // ... (el script del modo oscuro)
       const themeSwitch = document.getElementById("dark-mode-switch");
       const currentTheme = localStorage.getItem("theme");
       function applyTheme(theme) {

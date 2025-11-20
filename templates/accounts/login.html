@@ -30,7 +30,7 @@
         margin-bottom: 1.5rem;
         color: #333;
       }
-      .login-container p {
+      .login-container form p {
         margin: 0 0 1.5rem 0;
         text-align: left;
       }
@@ -46,7 +46,7 @@
         display: block;
         margin-bottom: 1.5rem;
         padding: 0.75rem;
-        width: calc(100% - 1.5rem); /* Ajuste para el padding */
+        width: calc(100% - 1.5rem);
         border: 1px solid #ccc;
         border-radius: 4px;
         font-size: 1rem;
@@ -62,7 +62,6 @@
         font-size: 1.1rem;
         font-weight: bold;
       }
-      /* Django form errors */
       .errorlist {
         color: #dc3545;
         padding: 0;
@@ -70,20 +69,44 @@
         list-style: none;
         text-align: center;
       }
+      /* --- ¡NUEVOS ESTILOS PARA LOS MENSAJES! --- */
+      .messages {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 1.5rem 0;
+      }
+      .messages li {
+        padding: 1rem;
+        border-radius: 4px;
+        color: #fff;
+        font-weight: bold;
+      }
+      .messages li.success {
+        background-color: #28a745;
+      }
+      .messages li.error {
+        background-color: #dc3545;
+      }
+      /* ------------------------------------------- */
     </style>
   </head>
   <body>
     <div class="login-container">
+      <!-- ¡NUEVA SECCIÓN PARA MOSTRAR MENSAJES! -->
+      {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}
+        <li class="{{ message.tags }}">{{ message }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+
       <h2>JCFitness App</h2>
 
-      <!-- Aquí se mostrarán los errores del formulario si los hay -->
       {% if form.errors %} {{ form.non_field_errors }} {% endif %}
 
       <form method="post">
-        {% csrf_token %}
-
-        <!-- Bucle para renderizar cada campo manualmente -->
-        {% for field in form %}
+        {% csrf_token %} {% for field in form %}
         <p>
           {{ field.label_tag }} {{ field }} {% for error in field.errors %}
           <small style="color: red">{{ error }}</small>

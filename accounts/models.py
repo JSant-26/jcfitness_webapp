@@ -2,7 +2,7 @@
 
 from django.db import models
 from django.contrib.auth.models import User
-# LA LÍNEA PROBLEMÁTICA HA SIDO ELIMINADA
+
 
 class Gym(models.Model):
     name = models.CharField(max_length=200, unique=True, help_text="El nombre único del gimnasio.")
